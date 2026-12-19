@@ -18,6 +18,9 @@ jobs:
           distribution: temurin
           java-version: 21
 
+      - name: Install ImageMagick
+        run: sudo apt-get update && sudo apt-get install -y imagemagick
+
       - name: Install dependencies
         run: npm install
 
@@ -30,13 +33,32 @@ jobs:
       - name: Add Android platform
         run: '[ -d android ] || npx cap add android'
 
+      - name: Make icons from logo
+        run: |
+          if [ -f logo.png ]; then
+            mkdir -p assets
+            convert logo.png -resize 700x700 -background none -gravity center -extent 1024x1024 assets/icon-foreground.png
+            convert -size 1024x1024 xc:white assets/icon-background.png
+            convert logo.png -resize 900x900 -background white -gravity center -extent 1024x1024 -alpha remove assets/icon-only.png
+            convert logo.png -resize 800x800 -background white -gravity center -extent 2732x2732 -alpha remove assets/splash.png
+            cp assets/splash.png assets/splash-dark.png
+            npx --yes @capacitor/assets@3 generate --android
+          fi
+
       - name: Sync Capacitor
         run: npx cap sync android
 
-      - name: Set app name to Wilgens
+      - name: Set app name to Wilgens FC
         run: |
-          f=android/app/src/main/res/values/strings.xml
-          sed -i 's|<string name="app_name">.*</string>|<string name="app_name">Wilgens</string>|; s|<string name="title_activity_main">.*</string>|<string name="title_activity_main">Wilgens</string>|' $f
+          cat > android/app/src/main/res/values/strings.xml << 'EOF'
+          <?xml version='1.0' encoding='utf-8'?>
+          <resources>
+              <string name="app_name">Wilgens FC</string>
+              <string name="title_activity_main">Wilgens FC</string>
+              <string name="package_name">com.wilgens.app</string>
+              <string name="custom_url_scheme">com.wilgens.app</string>
+          </resources>
+          EOF
 
       - name: Build debug APK
         run: |
@@ -46,5 +68,6 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: Wilgens-APK
+          name: Wilgens-FC-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
+description: 
