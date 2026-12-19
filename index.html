@@ -82,6 +82,29 @@ body.dk nav{background:var(--card)}body.dk .btn.s{background:#2a3a2f;color:var(-
 .sp-bar i{display:block;height:100%;background:var(--gold);animation:spBar 1.6s ease-in-out both}
 @keyframes spBar{from{width:0}to{width:100%}}
 @media(prefers-reduced-motion:reduce){.sp-in,.sp-logo,#spb,.sp-bar i{animation:none}}
+#auth{position:fixed;inset:0;z-index:98;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(24px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));--ab:#1877F2;--ag1:#0AA4F5;--ag2:#1877F2;--ag3:#5B5BE0;--at:#050505;--as:#5A5D62;--af:#6B6E73;--al:#DADDE1;--ac:#fff;--abg:#F0F2F5;--asoft:#E7F0FE;
+background:radial-gradient(900px 520px at 10% -8%,rgba(10,164,245,.30),transparent 62%),radial-gradient(760px 520px at 105% 8%,rgba(91,91,224,.24),transparent 62%),radial-gradient(900px 560px at 50% 112%,rgba(199,154,59,.20),transparent 62%),var(--abg);color:var(--at)}#auth[hidden]{display:none}
+body.dk #auth{--at:#E4E6EB;--as:#B0B3B8;--af:#8A8D91;--al:#3A3B3C;--ac:#242526;--abg:#18191A;--asoft:#263951}
+#auth .au-brand{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+#auth .au-logo{width:48px;height:48px;border-radius:12px;object-fit:contain;background:#fff;box-shadow:0 6px 16px rgba(24,119,242,.35);display:flex;align-items:center;justify-content:center;font-size:24px}
+#auth .au-bn{font-size:24px;font-weight:800;letter-spacing:-.01em;background:linear-gradient(90deg,var(--ag1),var(--ag2) 50%,var(--ag3));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+#auth .au-pitch{max-width:360px;text-align:center;font-size:17px;line-height:1.4;font-weight:700;margin:0 0 18px;color:var(--at)}
+#auth .au-card{background:var(--ac);border-radius:18px;box-shadow:0 18px 44px rgba(24,119,242,.16),0 12px 28px rgba(0,0,0,.12);padding:28px 22px 20px;width:100%;max-width:360px;position:relative;overflow:hidden}
+#auth .au-card::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,var(--ag1),var(--ag2),var(--ag3),#C79A3B)}
+#auth .au-tabs{display:flex;gap:6px;margin-bottom:16px;background:var(--abg);padding:4px;border-radius:12px}
+#auth .au-tab{flex:1;padding:9px;text-align:center;border-radius:9px;border:0;background:transparent;font:700 13.5px inherit;color:var(--as)}
+#auth .au-tab.on{background:linear-gradient(135deg,var(--ag1),var(--ag2) 55%,var(--ag3));color:#fff;box-shadow:0 4px 12px rgba(24,119,242,.32)}
+#auth .au-f{margin-bottom:12px}#auth .au-f label{display:block;font-size:12.5px;color:var(--as);margin:0 0 5px;font-weight:600}
+#auth .au-f input{width:100%;padding:12px 14px;border:1px solid var(--al);border-radius:10px;font-size:15px;background:var(--ac);color:var(--at);margin:0}
+#auth .au-f input:focus{outline:0;border-color:var(--ab);box-shadow:0 0 0 3px var(--asoft)}
+#auth .au-pw{position:relative}#auth .au-pw input{padding-right:44px}
+#auth .au-eye{position:absolute;top:50%;right:6px;transform:translateY(-50%);width:32px;height:32px;display:flex;align-items:center;justify-content:center;background:transparent;border:0;border-radius:6px;color:var(--as);padding:0}
+#auth .au-eye svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#auth .au-err{color:#D13030;font-size:13px;margin:-4px 0 12px;font-weight:600;line-height:1.5;min-height:0}#auth .au-err:empty{display:none}#auth .au-err.ok{color:#0f7b3e}
+#auth .au-go{width:100%;border:0;border-radius:22px;min-height:46px;padding:11px 20px;font:700 15px inherit;color:#fff;background:linear-gradient(135deg,var(--ag1) 0%,var(--ag2) 52%,var(--ag3) 100%);box-shadow:0 8px 20px rgba(24,119,242,.30);margin:0}
+#auth .au-go:disabled{opacity:.6}
+#auth .au-lk{background:none;border:0;padding:0;font:600 13px inherit;color:var(--ab);cursor:pointer}
+#auth .au-hint{font-size:12px;color:var(--af);text-align:center;margin:14px 0 0;line-height:1.6}
 #lock{position:fixed;inset:0;z-index:120;background:#0a4d27;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center}#lock[hidden]{display:none}
 #ld{display:flex;gap:14px;justify-content:center;margin:18px 0 26px}#ld i{width:14px;height:14px;border-radius:50%;border:2px solid #fff}#ld i.f{background:#fff}
 .kpd{display:grid;grid-template-columns:repeat(3,72px);gap:12px;justify-content:center}.kpd button{height:72px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:26px}
@@ -98,6 +121,7 @@ body.dk nav{background:var(--card)}body.dk .btn.s{background:#2a3a2f;color:var(-
 </head>
 <body>
 <div id="lock" hidden><div id="lk"><h2>Wilgens FC</h2><p style="opacity:.8">Mete kòd ou</p><div id="ld"></div><div class="kpd" id="lkp"></div></div></div>
+<div id="auth" hidden></div>
 <div id="splash"><div class="sp-in"><img id="spl" class="sp-logo" hidden alt=""><svg id="spb" viewBox="0 0 24 24" fill="none" stroke="#0a4d27" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8l3.5 2.5-1.3 4h-4.4l-1.3-4zM12 3v5M19.5 9.5l-4 1M17 19l-2.8-4.5M7 19l2.8-4.5M4.5 9.5l4 1"/></svg><h1 id="spn"></h1><p>FC MOBILE MANAGER</p></div><div class="sp-bar"><i></i></div></div>
 <header><h1><img id="hl" class="logo" hidden><span id="hn">FC Mobile Manager</span></h1><small id="sub"></small><button id="dkb" onclick="dk()" aria-label="Mòd nwa">◐</button></header>
 <nav id="nav">
@@ -157,6 +181,7 @@ const okPos=(q,p)=>!!q&&(q.pos===p||(Array.isArray(q.alt)&&q.alt.includes(p)));
 const POS=['G','DD','DC','DG','DLD','DLG','MD','MC','MG','MDC','MOC','AD','AG','AC','BU'];
 let editId=null,cnt=0;const nid=()=>Date.now()*1000+(++cnt%1000);
 D.squad=D.squad||[];D.team=Object.assign({logo:'',coach:'',coachNat:'',formation:''},D.team);
+const freshD=()=>{const d={team:{name:'Ferencvárosi TC',user:'wilgensmeda',league:'Ligue Des Grands'},matches:[]};d.squad=[];d.team=Object.assign({logo:'',coach:'',coachNat:'',formation:''},d.team);return d};
 const nk=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
 let plSide='players',plSort='n',sqEdit=null;
 
@@ -557,6 +582,7 @@ $('mform').innerHTML='<option value="">— Pa presize —</option>'+Object.keys(
 
 // ================= FIREBASE (sinkwonizasyon nyaj) =================
 // 1) Kreye yon pwojè sou https://console.firebase.google.com  2) Ajoute yon "Web app"  3) Kopye valè yo isit la:
+const APP_VERSION='1.1.2';
 const FB_CONFIG={apiKey:"AIzaSyAg2h7SVDOfQw2auz-0EWN_ez4Qfl8RTiw",authDomain:"wilgens-fc-dad7b.firebaseapp.com",projectId:"wilgens-fc-dad7b",storageBucket:"wilgens-fc-dad7b.firebasestorage.app",messagingSenderId:"879733723034",appId:"1:879733723034:web:a429a237460c0df8be3423"};
 const FBV='10.14.1',FB_OK=()=>/^https?:$/.test(location.protocol)&&!!FB_CONFIG.apiKey&&!/VOTRE|YOUR|XXX/i.test(FB_CONFIG.apiKey);
 let FB=null,cloud={user:null,msg:'',em:'',last:0,load:false},pushT=null,unsub=null,applying=false;
@@ -564,12 +590,15 @@ const fbErr=e=>({'auth/invalid-credential':'Imèl oswa modpas pa kòrèk.','auth
 async function fbInit(){if(!FB_OK())return;
 try{const b='https://www.gstatic.com/firebasejs/'+FBV+'/';const [a,au,fs]=await Promise.all([import(b+'firebase-app.js'),import(b+'firebase-auth.js'),import(b+'firebase-firestore.js')]);
 const app=a.initializeApp(FB_CONFIG);FB={au,fs,auth:au.getAuth(app),db:fs.getFirestore(app)};
-au.onAuthStateChanged(FB.auth,u=>{cloud.user=u;cloud.load=false;if(u)cloudStart();else{cloudStop();render()}})}catch(e){cloud.msg='Firebase pa chaje: '+(e.message||e);render()}}
-const cref=()=>FB.fs.doc(FB.db,'users',cloud.user.uid);
+au.onAuthStateChanged(FB.auth,u=>{cloud.user=u;cloud.load=false;authShow();if(u)cloudStart();else{cloudStop();render()}})}catch(e){cloud.msg='Firebase pa chaje: '+(e.message||e);render()}}
+const ckey=()=>cloud.user.uid;
+const cref=()=>FB.fs.doc(FB.db,'users',ckey());
 function pack(){const d=JSON.stringify(Object.assign({},D,{team:Object.assign({},D.team,{logo:''}),cloudUid:undefined}));return{data:d,logo:(D.team&&D.team.logo)||'',updated:D.updated||Date.now(),v:1}}
-function applyRemote(r){applying=true;try{const x=JSON.parse(r.data);x.team=Object.assign({},x.team,{logo:r.logo||''});x.updated=r.updated;x.cloudUid=cloud.user.uid;D=x;try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}render()}finally{applying=false}}
+function applyRemote(r){applying=true;try{if((D.matches||[]).length||(D.squad||[]).length){try{localStorage.setItem('fcm_backup',JSON.stringify(D))}catch(e){}}const x=JSON.parse(r.data);x.team=Object.assign({},x.team,{logo:r.logo||''});x.updated=r.updated;x.cloudUid=ckey();D=x;try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}render()}finally{applying=false}}
 async function cloudStart(){if(unsub){unsub();unsub=null}cloud.load=true;cloud.msg='Ap sinkwonize...';render();
-try{const snap=await FB.fs.getDoc(cref()),uid=cloud.user.uid;
+try{const snap=await FB.fs.getDoc(cref()),uid=ckey();
+if(D.cloudUid&&String(D.cloudUid).includes('@'))D.cloudUid=undefined;
+if(D.cloudUid&&D.cloudUid!==uid){try{localStorage.setItem('fcm_bk_'+D.cloudUid,JSON.stringify(D))}catch(e){}applying=true;D=freshD();try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}applying=false}
 if(snap.exists()){const r=snap.data(),hasLocal=(D.matches||[]).length>0||(D.squad||[]).length>0;
  if(hasLocal&&D.cloudUid!==uid&&r.data!==pack().data){
   if(confirm('Gen done nan nyaj ak done sou telefòn sa a.\n\nOK = itilize done nyaj la (done telefòn lan sove nan yon backup).\nAnile = voye done telefòn lan sou nyaj la.')){try{localStorage.setItem('fcm_backup',JSON.stringify(D))}catch(e){}applyRemote(r)}else{D.cloudUid=uid;await cloudSend(true)}}
@@ -582,21 +611,60 @@ unsub=FB.fs.onSnapshot(cref(),s=>{if(!s.exists()||s.metadata.hasPendingWrites)re
 catch(e){cloud.msg=fbErr(e)}cloud.load=false;render()}
 function cloudStop(){if(unsub){unsub();unsub=null}cloud.msg=''}
 async function cloudSend(now){if(!FB||!cloud.user||applying)return;const p=pack();if(new Blob([p.data+p.logo]).size>950000){cloud.msg='Done yo twò gwo pou nyaj la (>950 KB). Retire gwo foto logo a oswa ekspòte yon backup.';render();return}
-try{await FB.fs.setDoc(cref(),p);D.cloudUid=cloud.user.uid;try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}cloud.last=Date.now();cloud.msg='Sinkwonize ✓'}catch(e){cloud.msg=fbErr(e)}if(!now)render()}
+try{await FB.fs.setDoc(cref(),p);D.cloudUid=ckey();try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}cloud.last=Date.now();cloud.msg='Sinkwonize ✓'}catch(e){cloud.msg=fbErr(e)}if(!now)render()}
 function cloudPush(){if(!FB||!cloud.user||applying)return;clearTimeout(pushT);pushT=setTimeout(()=>cloudSend(false),1500)}
 async function cloudNow(){if(!FB||!cloud.user)return;await cloudStart()}
 async function cloudAuth(mode){if(!FB)return;const em=($('cl_em').value||'').trim(),pw=$('cl_pw').value;cloud.em=em;if(!em||!pw){alert('Mete imèl la ak modpas la.');return}
 try{cloud.msg='...';mode==='up'?await FB.au.createUserWithEmailAndPassword(FB.auth,em,pw):await FB.au.signInWithEmailAndPassword(FB.auth,em,pw)}catch(e){cloud.msg=fbErr(e);render()}}
 async function cloudGoogle(){if(!FB)return;try{await FB.au.signInWithPopup(FB.auth,new FB.au.GoogleAuthProvider())}catch(e){cloud.msg=fbErr(e);render()}}
 async function cloudReset(){const em=($('cl_em').value||'').trim();cloud.em=em;if(!em){alert('Mete imèl la anvan.');return}try{await FB.au.sendPasswordResetEmail(FB.auth,em);cloud.msg='Imèl pou chanje modpas la voye.'}catch(e){cloud.msg=fbErr(e)}render()}
-async function cloudOut(){if(!FB)return;if(!confirm('Dekonekte? Done yo rete sou telefòn sa a.'))return;await FB.au.signOut(FB.auth)}
-function cloudCard(){const h=t=>`<div class="card"><h3>☁️ Sinkwonizasyon (Firebase)</h3>${t}</div>`;
+async function cloudOut(){if(!FB||!cloud.user)return;
+if(!confirm('Dekonekte?\n\nDone ou yo sove nan nyaj la. Telefòn lan ap vid pou pwochen moun ki konekte.'))return;
+clearTimeout(pushT);await cloudSend(true);
+if(!/^Sinkwonize/.test(cloud.msg)&&!confirm('Done yo pa t ka sove nan nyaj la ('+cloud.msg+').\n\nDekonekte kanmèm? Yon backup rete sou telefòn lan.'))return;
+const uid=cloud.user.uid;try{localStorage.setItem('fcm_bk_'+uid,JSON.stringify(D))}catch(e){}
+cloudStop();applying=true;try{D=freshD();try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}await FB.au.signOut(FB.auth)}finally{applying=false}render()}
+function cloudCard(){const h=t=>`<div class="card"><h3>☁️ Sinkwonizasyon (Firebase)</h3>${t}<p style="margin:12px 0 0;font-size:12px;color:var(--mu)">Wilgens FC · Vèsyon ${APP_VERSION}</p></div>`;
 if(!/^https?:$/.test(location.protocol))return h('<small style="color:var(--mu)">Disponib sèlman lè aplikasyon an louvri atravè yon lyen an liy (https), pa nan yon fichye sou telefòn lan.</small>');
 if(!FB_OK())return h('<small style="color:var(--mu)">Firebase poko konfigire. Ranpli <b>FB_CONFIG</b> nan fichye a (gade README.md).</small>');
 const m=cloud.msg?`<p style="margin:8px 0 0;font-size:13px;color:${/^Sinkwonize|Mizajou/.test(cloud.msg)?'var(--g)':'var(--mu)'}">${esc(cloud.msg)}</p>`:'';
-if(!cloud.user)return h(`<input id="cl_em" type="email" placeholder="Imèl" autocomplete="email" value="${esc(cloud.em)}"><input id="cl_pw" type="password" placeholder="Modpas (6+ karaktè)" autocomplete="current-password" style="margin-top:6px"><div><button class="btn" onclick="cloudAuth('in')">Konekte</button><button class="btn s" onclick="cloudAuth('up')">Kreye kont</button><button class="btn s" onclick="cloudGoogle()">Google</button><button class="btn s" onclick="cloudReset()">Bliye modpas</button></div><small style="color:var(--mu)">Konekte sou tout aparèy ou yo pou wè menm done yo.</small>${m}`);
-return h(`<div class="m"><span>Konekte: <b>${esc(cloud.user.email||'Google')}</b></span></div>${cloud.last?`<small style="color:var(--mu)">Dènye sinkwonizasyon: ${new Date(cloud.last).toLocaleTimeString()}</small>`:''}${m}<div><button class="btn" onclick="cloudNow()"${cloud.load?' disabled':''}>Sinkwonize kounye a</button><button class="btn s" onclick="cloudOut()">Dekonekte</button></div>`)}
+if(!cloud.user)return h(`<input id="cl_em" type="email" placeholder="Imèl" autocomplete="email" value="${esc(cloud.em)}"><input id="cl_pw" type="password" placeholder="Modpas (6+ karaktè)" autocomplete="current-password" style="margin-top:6px"><div><button class="btn" onclick="cloudAuth('in')">Konekte</button><button class="btn s" onclick="cloudAuth('up')">Kreye kont</button><button class="btn s" onclick="cloudReset()">Bliye modpas</button></div><small style="color:var(--mu)">Konekte sou tout aparèy ou yo pou wè menm done yo.</small>${m}`);
+return h(`<div class="m"><span>Konekte: <b>${esc(cloud.user.displayName||cloud.user.email||'')}</b>${cloud.user.displayName?`<br><small style="color:var(--mu)">${esc(cloud.user.email||'')}</small>`:''}</span></div>${cloud.last?`<small style="color:var(--mu)">Dènye sinkwonizasyon: ${new Date(cloud.last).toLocaleTimeString()}</small>`:''}${m}<div><button class="btn" onclick="cloudNow()"${cloud.load?' disabled':''}>Sinkwonize kounye a</button><button class="btn s" onclick="cloudOut()">Dekonekte</button></div>`)}
 resetForm();render();
+
+// ================= EKRAN KONEKSYON / KREYE KONT (stil Meda) =================
+let authMode='in',authSkip=false,authEm='',authBusy=false;
+const AU_EYE='<svg viewBox="0 0 24 24"><path d="M2.4 12S5.8 5.7 12 5.7 21.6 12 21.6 12 18.2 18.3 12 18.3 2.4 12 2.4 12Z"/><circle cx="12" cy="12" r="3"/></svg>',AU_EYEOFF='<svg viewBox="0 0 24 24"><path d="M2.4 12S5.8 5.7 12 5.7 21.6 12 21.6 12 18.2 18.3 12 18.3 2.4 12 2.4 12Z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></svg>';
+function authShow(){const a=$('auth');if(!a)return;if(cloud.user||authSkip||!FB){a.hidden=true;return}a.hidden=false;authDraw()}
+function authMsg(t,ok){const e=$('au-msg');if(e){e.textContent=t||'';e.className='au-err'+(ok?' ok':'')}}
+function authDraw(){const up=authMode==='up',lg=(D.team&&D.team.logo)||'logo.png';
+const pf=(id,l,ac)=>`<div class="au-f"><label>${l}</label><div class="au-pw"><input id="${id}" type="password" autocomplete="${ac}"><button type="button" class="au-eye" tabindex="-1" aria-label="Montre/kache kòd la" onclick="authEye('${id}',this)">${AU_EYE}</button></div></div>`;
+$('auth').innerHTML=`<div class="au-brand"><img class="au-logo" src="${esc(lg)}" alt="" onerror="this.outerHTML='<span class=&quot;au-logo&quot;>⚽</span>'"><span class="au-bn">Wilgens FC</span></div>
+<p class="au-pitch">Jere ekip ou, match ou ak jwè ou yo — tout bagay nan yon sèl kote.</p>
+<div class="au-card"><div class="au-tabs"><button type="button" class="au-tab${up?'':' on'}" onclick="authMode='in';authSw()">Konekte</button><button type="button" class="au-tab${up?' on':''}" onclick="authMode='up';authSw()">Kreye kont</button></div>
+<form onsubmit="authGo();return false" novalidate>
+${up?'<div class="au-f"><label>Non w</label><input id="au_n" type="text" placeholder="Wilgens Meda" autocomplete="name"></div>':''}
+<div class="au-f"><label>Imèl</label><input id="au_e" type="email" placeholder="jan@egzanp.com" autocomplete="username" value="${esc(authEm)}"></div>
+${pf('au_p',up?'Kòd sekrè (omwen 6 karaktè)':'Kòd sekrè',up?'new-password':'current-password')}
+${up?pf('au_p2','Konfime kòd sekrè','new-password'):''}
+<p id="au-msg" class="au-err"></p>
+<button class="au-go" id="au_go" type="submit">${up?'Kreye kont':'Antre'}</button>
+${up?'':'<p style="text-align:right;margin:10px 0 0"><button type="button" class="au-lk" onclick="authReset()">Kòd bliye?</button></p>'}
+</form>
+<p class="au-hint"><button type="button" class="au-lk" style="color:var(--af)" onclick="authSkip=true;authShow()">Kontinye san kont</button></p></div>
+<p class="au-hint" style="opacity:.55;margin-top:18px">v${APP_VERSION}</p>`}
+function authSw(){const e=$('au_e');if(e)authEm=e.value.trim();authDraw()}
+function authEye(id,b){const i=$(id);if(!i)return;const show=i.type==='password';i.type=show?'text':'password';b.innerHTML=show?AU_EYEOFF:AU_EYE}
+async function authGo(){if(!FB||authBusy)return;const up=authMode==='up',em=($('au_e').value||'').trim(),pw=$('au_p').value,nm=up?($('au_n').value||'').trim():'';authEm=em;
+if(up&&!nm)return authMsg('Mete non ou.');if(!em||!pw)return authMsg('Mete imèl la ak kòd sekrè a.');
+if(up&&pw.length<6)return authMsg('Kòd sekrè a twò kout (6 karaktè minimòm).');if(up&&pw!==$('au_p2').value)return authMsg('De kòd sekrè yo pa menm.');
+authBusy=true;$('au_go').disabled=true;authMsg('Tann...',1);
+try{if(up){const c=await FB.au.createUserWithEmailAndPassword(FB.auth,em,pw);try{await FB.au.updateProfile(c.user,{displayName:nm})}catch(e){}cloud.user=FB.auth.currentUser;render()}
+else await FB.au.signInWithEmailAndPassword(FB.auth,em,pw)}
+catch(e){authBusy=false;const b=$('au_go');if(b)b.disabled=false;authMsg(fbErr(e));return}
+authBusy=false}
+async function authReset(){if(!FB)return;const em=($('au_e').value||'').trim();authEm=em;if(!em)return authMsg('Ekri imèl ou nan jaden an anvan.');
+try{try{FB.auth.languageCode='fr'}catch(e){}await FB.au.sendPasswordResetEmail(FB.auth,em);authMsg('Si imèl sa a gen yon kont, yon lyen pou chwazi yon nouvo kòd sot voye. Gade nan Spam tou.',1)}catch(e){authMsg(e&&e.code==='auth/user-not-found'?'Si imèl sa a gen yon kont, yon lyen pou chwazi yon nouvo kòd sot voye. Gade nan Spam tou.':fbErr(e),e&&e.code==='auth/user-not-found')}}
 lockInit();fbInit();
 (function(){const s=$('splash');if(!s)return;if(D.team.logo){$('spl').src=D.team.logo;$('spl').hidden=false;$('spb').style.display='none'}
 $('spn').textContent='Wilgens FC';const hide=()=>{s.classList.add('out');setTimeout(()=>s.remove(),600)};s.onclick=hide;
