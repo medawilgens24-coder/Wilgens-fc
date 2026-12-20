@@ -66,7 +66,7 @@ td.rk,th.rk{width:28px;color:var(--mu);text-align:center}
 .bar{display:flex;justify-content:space-between;height:6px;margin-top:3px}.bar i{background:var(--g);border-radius:3px}.bar i.o{background:var(--b)}
 .pitch{border-radius:10px;padding:8px 4px;margin-top:6px;background:#1b8147}.pitch.o{background:#1c5fb0}
 .pr{display:flex;justify-content:space-around;gap:4px;margin:7px 0;flex-wrap:wrap}.pc{background:rgba(255,255,255,.95);color:#14231a;border-radius:99px;padding:3px 9px;font-size:12px;font-weight:600}
-header{position:relative}#dkb{position:absolute;right:12px;top:calc(12px + env(safe-area-inset-top));background:rgba(255,255,255,.15);border:0;color:#fff;border-radius:50%;width:36px;height:36px;font-size:18px}
+header{position:sticky;top:0;z-index:20}#dkb{position:absolute;right:12px;top:calc(12px + env(safe-area-inset-top));background:rgba(255,255,255,.15);border:0;color:#fff;border-radius:50%;width:36px;height:36px;font-size:18px}
 body.dk{--bg:#0e1611;--card:#17231b;--tx:#e8f0ea;--mu:#9bb0a1;--ln:#2a3a2f}
 body.dk input,body.dk select,body.dk textarea{background:#0e1611;color:var(--tx)}
 body.dk nav{background:var(--card)}body.dk .btn.s{background:#2a3a2f;color:var(--tx)}body.dk .kt span{color:#3a4a40}body.dk nav button.on svg{background:#1f3a29}
@@ -120,13 +120,31 @@ body.dk #auth{--at:#E4E6EB;--as:#B0B3B8;--af:#8A8D91;--al:#3A3B3C;--ac:#242526;-
 #auth .au-sp,.au-sp{display:inline-block;width:16px;height:16px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:auSp .7s linear infinite;vertical-align:-3px;margin-right:8px}
 @keyframes auSp{to{transform:rotate(360deg)}}
 #lob{position:absolute;right:56px;top:calc(12px + env(safe-area-inset-top));background:rgba(255,255,255,.15);border:0;color:#fff;border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center;padding:0}#lob[hidden]{display:none}#lob svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#toasts{position:fixed;left:0;right:0;bottom:calc(76px + env(safe-area-inset-bottom));z-index:200;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;padding:0 12px}
+.ts{pointer-events:auto;max-width:480px;width:100%;display:flex;gap:10px;align-items:flex-start;background:#17231b;color:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.28);border-left:5px solid #2fb86b;font-size:14px;line-height:1.4;animation:tsIn .25s ease both;transition:opacity .25s,transform .25s}
+.ts.e{border-left-color:#e5484d}.ts.i{border-left-color:#4c9bf5}
+.ts i{font-style:normal;font-size:17px;line-height:1.25}.ts span{white-space:pre-line;flex:1}
+.ts.out{opacity:0;transform:translateY(8px)}
+@keyframes tsIn{from{opacity:0;transform:translateY(12px)}}
+body.dk .ts{background:#2a3a2f}
+#cf{position:fixed;inset:0;z-index:210;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:20px;animation:cfIn .2s both}
+@keyframes cfIn{from{opacity:0}}
+#cf>div{background:var(--card);color:var(--tx);border-radius:18px;padding:20px 18px 14px;width:100%;max-width:360px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+#cf h4{margin:0 0 8px;font-size:17px}#cf p{margin:0 0 16px;color:var(--mu);white-space:pre-line;font-size:14px}
+#cf .bt{display:flex;gap:8px}#cf button{flex:1;border:0;border-radius:12px;padding:12px 8px;font:700 14px inherit;background:#e7ede4;color:var(--tx)}#cf button.ok{background:var(--g);color:#fff}#cf button.dg{background:#b3261e;color:#fff}
+body.dk #cf button{background:#2a3a2f}body.dk #cf button.ok{background:var(--g)}body.dk #cf button.dg{background:#b3261e}
+#trb{position:absolute;right:56px;top:calc(12px + env(safe-area-inset-top));background:rgba(255,255,255,.15);border:0;color:#fff;border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center;padding:0}#trb svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#tmk{position:fixed;inset:0;z-index:60;background:var(--bg);overflow:auto}#tmk[hidden]{display:none}
+.tmh{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;background:var(--gd);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;border-bottom:4px solid var(--gold);font:700 18px "Arial Narrow","Roboto Condensed",Impact,sans-serif}
+.tmh button{border:0;background:rgba(255,255,255,.15);color:#fff;border-radius:50%;width:36px;height:36px;font-size:22px;line-height:1}
 </style>
 </head>
 <body>
-<div id="lock" hidden><div id="lk"><h2>Wilgens FC</h2><p style="opacity:.8">Mete kòd ou</p><div id="ld"></div><div class="kpd" id="lkp"></div></div></div>
+<div id="lock" hidden><div id="lk"><h2>Wilgens FC</h2><p style="opacity:.8">Mete kòd ou</p><div id="ld"></div><div class="kpd" id="lkp"></div><p id="lkm" style="min-height:22px;margin:18px 0 0;font-weight:600"></p></div></div>
 <div id="auth" hidden></div>
+<div id="tmk" hidden><div class="tmh"><b>Mache transfè</b><button onclick="closeTM()" aria-label="Fèmen">×</button></div><div id="tmc" style="max-width:820px;margin:0 auto;padding:12px 12px calc(24px + env(safe-area-inset-bottom))"></div></div>
 <div id="splash"><div class="sp-in"><img id="spl" class="sp-logo" hidden alt=""><svg id="spb" viewBox="0 0 24 24" fill="none" stroke="#0a4d27" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8l3.5 2.5-1.3 4h-4.4l-1.3-4zM12 3v5M19.5 9.5l-4 1M17 19l-2.8-4.5M7 19l2.8-4.5M4.5 9.5l4 1"/></svg><h1 id="spn"></h1><p>FC MOBILE MANAGER</p></div><div class="sp-bar"><i></i></div></div>
-<header><h1><img id="hl" class="logo" hidden><span id="hn">FC Mobile Manager</span></h1><small id="sub"></small><button id="lob" onclick="cloudOut()" aria-label="Dekonekte" title="Dekonekte" hidden><svg viewBox="0 0 24 24"><path d="M9 4H5a1 1 0 00-1 1v14a1 1 0 001 1h4M16 8l4 4-4 4M20 12H9"/></svg></button><button id="dkb" onclick="dk()" aria-label="Mòd nwa">◐</button></header>
+<header><h1><img id="hl" class="logo" hidden><span id="hn">FC Mobile Manager</span></h1><small id="sub"></small><button id="trb" onclick="openTM()" aria-label="Mache transfè" title="Mache transfè"><svg viewBox="0 0 24 24"><path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/></svg></button><button id="lob" onclick="cloudOut()" aria-label="Dekonekte" title="Dekonekte" hidden><svg viewBox="0 0 24 24"><path d="M9 4H5a1 1 0 00-1 1v14a1 1 0 001 1h4M16 8l4 4-4 4M20 12H9"/></svg></button><button id="dkb" onclick="dk()" aria-label="Mòd nwa">◐</button></header>
 <nav id="nav">
 <button data-t="home" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg><span>Rezime</span></button><button data-t="match"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span>Match</span></button><button data-t="list"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>Lis</span></button><button data-t="pl"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M16 4.5a3.5 3.5 0 010 7M18 14c2.5.6 4 2.4 4 6"/></svg><span>Efektif</span></button><button data-t="art"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg><span>Atik</span></button><button data-t="cfg"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg><span>Klèb</span></button>
 </nav>
@@ -168,7 +186,7 @@ body.dk #auth{--at:#E4E6EB;--as:#B0B3B8;--af:#8A8D91;--al:#3A3B3C;--ac:#242526;-
 <label>Estad</label><input id="tstad"><label>Ane fondasyon</label><input id="tfd" type="number"><label>Koulè ekip la</label><input id="tcol"><label>Kapitèn</label><input id="tcap" list="names">
 <label>Taktik ak nòt sou fason n jwe</label><textarea id="ttac" rows="3"></textarea>
 <button class="btn" onclick="saveCfg()">Sove</button></div>
-<div id="club"></div><div class="card"><h2>Kòd sekirite</h2><p style="color:var(--mu);margin:6px 0">Aplikasyon an mande yon kòd 4 chif chak fwa w ouvri l. Fè yon kopi sekirite anvan, paske si w bliye kòd la, w ap oblije efase done navigatè a.</p><input id="tpin" type="password" inputmode="numeric" maxlength="4" placeholder="4 chif"><button class="btn" onclick="savePin()">Sove kòd</button><button class="btn s" onclick="rmPin()">Retire kòd</button></div><div class="card"><h2>Kopi sekirite</h2><p style="color:var(--mu);margin:6px 0">Done yo sove nan telefòn nan sèlman. Fè yon kopi regilyèman.</p>
+<div id="club"></div><div class="card"><h2>Kòd sekirite</h2><p style="color:var(--mu);margin:6px 0">Aplikasyon an mande yon kòd 4 a 6 chif chak fwa w ouvri l. Apre 5 move tantativ, li bloke pou yon ti tan. Fè yon kopi sekirite anvan, paske si w bliye kòd la, w ap oblije efase done navigatè a.</p><input id="tpin0" type="password" inputmode="numeric" maxlength="6" placeholder="Kòd aktyèl (si w gen youn)" autocomplete="off" style="margin-bottom:6px"><input id="tpin" type="password" inputmode="numeric" maxlength="6" placeholder="Nouvo kòd (4 a 6 chif)" autocomplete="off"><button class="btn" onclick="savePin()">Sove kòd</button><button class="btn s" onclick="rmPin()">Retire kòd</button></div><div class="card"><h2>Kopi sekirite</h2><p style="color:var(--mu);margin:6px 0">Done yo sove nan telefòn nan sèlman. Fè yon kopi regilyèman.</p>
 <button class="btn" onclick="exp()">Ekspòte (JSON)</button><button class="btn s" onclick="document.getElementById('imp').click()">Enpòte</button>
 <input type="file" id="imp" accept=".json" hidden onchange="imp(this)"></div></section>
 </main>
@@ -178,6 +196,14 @@ let D={team:{name:'Ferencvárosi TC',user:'wilgensmeda',league:'Ligue Des Grands
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)D=s}catch(e){}
 const save=()=>{try{D.updated=Date.now();localStorage.setItem(KEY,JSON.stringify(D))}catch(e){alert('Sove a echwe: memwa plen. Ekspòte done yo.')}cloudPush()};
 const $=id=>document.getElementById(id);
+function toast(m,t){m=String(m||'');if(!t)t=/^(Sove|Kopye|Kòd la (sove|retire)|Kont kreye|Lyen|Imèl pou)/i.test(m)?'s':/(pa |echwe|erè|twò|dwe |bezwen|mete|refize|chwazi|ranpli|poko|kòrèk|pa valid)/i.test(m)?'e':'i';
+let box=document.getElementById('toasts');if(!box){box=document.createElement('div');box.id='toasts';document.body.appendChild(box)}
+const el=document.createElement('div');el.className='ts '+t;el.setAttribute('role','status');el.innerHTML='<i>'+(t==='e'?'⚠️':t==='s'?'✅':'ℹ️')+'</i><span>'+esc(m)+'</span>';
+const kill=()=>{el.classList.add('out');setTimeout(()=>el.remove(),260)};el.onclick=kill;box.appendChild(el);while(box.children.length>3)box.firstChild.remove();setTimeout(kill,Math.max(3000,Math.min(9000,m.length*60)))}
+window.alert=m=>toast(m);
+function ask(m,o){o=o||{};return new Promise(res=>{const d=document.createElement('div');d.id='cf';const a=String(m).split('\n\n'),h=a.shift(),r=a.join('\n\n');
+d.innerHTML=`<div role="dialog"><h4${r?'':' style="margin-bottom:16px"'}>${esc(h)}</h4>${r?`<p>${esc(r)}</p>`:''}<div class="bt"><button data-v="0">${esc(o.cancel||'Anile')}</button><button data-v="1" class="${o.danger?'dg':'ok'}">${esc(o.ok||'OK')}</button></div></div>`;
+const fin=v=>{d.remove();res(v)};d.onclick=e=>{if(e.target===d)fin(false)};d.querySelectorAll('button').forEach(b=>b.onclick=()=>fin(b.dataset.v==='1'));document.body.appendChild(d)})}
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ST=[['Tir','sh'],['Tir kadre','sot'],['Posesyon %','pos'],['Presizyon pas %','pa'],['Fot','fo'],['Ofsayd','of']];
 const okPos=(q,p)=>!!q&&(q.pos===p||(Array.isArray(q.alt)&&q.alt.includes(p)));
@@ -217,7 +243,7 @@ function resetForm(){editId=null;$('ft').textContent='Nouvo match';$('pv').hidde
 ['opp','oppu','note','motm'].forEach(i=>$(i).value='');$('comp').value=D.team.league;$('date').value=new Date().toISOString().slice(0,10);
 $('ga').value=$('gb').value=0;ST.forEach(([,k])=>{$('s_'+k+'_a').value='';$('s_'+k+'_b').value=''});
 $('goals').innerHTML='';$('subs').innerHTML='';$('mlen').value=90;$('mform').value=ensL().f;$('plrs').innerHTML='';$('oplrs').innerHTML='';addP()}
-function saveMatch(){
+async function saveMatch(){
 if(!$('opp').value.trim()){alert('Mete non ekip advèsè a.');return}
 const m={id:editId||Date.now(),date:$('date').value,comp:$('comp').value,opp:$('opp').value.trim(),oppu:$('oppu').value.trim(),ga:+$('ga').value||0,gb:+$('gb').value||0,note:$('note').value,motm:$('motm').value.trim(),st:{},
 goals:[...$('goals').children].map(r=>{const i=r.querySelectorAll('input,select');return{min:+i[0].value||0,who:i[1].value.trim(),ast:i[2].value.trim(),side:i[3].value}}).filter(g=>g.who).sort((a,b)=>a.min-b.min),
@@ -226,14 +252,14 @@ subs:[...$('subs').children].map(r=>{const i=r.querySelectorAll('input');return{
 for(const x of m.subs){if(!x.out||!x.inn){alert('Chak chanjman bezwen jwè ki soti a ak jwè ki antre a.');return}if(nk(x.out)===nk(x.inn)){alert('Jwè ki soti a ak jwè ki antre a pa ka menm moun.');return}}
 m.subs.forEach(x=>{const pi=m.players.find(p=>nk(p.name)===nk(x.inn));if(pi)pi.bn=0;if(!m.players.some(p=>nk(p.name)===nk(x.inn))){const q=D.squad.find(z=>nk(z.name)===nk(x.inn));m.players.push({name:q?q.name:x.inn,pos:q?q.pos:'MC',r:0,g:0,a:0})}if(!m.players.some(p=>nk(p.name)===nk(x.out))){const q=D.squad.find(z=>nk(z.name)===nk(x.out));m.players.push({name:q?q.name:x.out,pos:q?q.pos:'MC',r:0,g:0,a:0})}});
 ST.forEach(([,k])=>m.st[k]=[$('s_'+k+'_a').value,$('s_'+k+'_b').value]);
-if(!editId&&D.matches.some(x=>x.date===m.date&&nk(x.opp)===nk(m.opp)&&x.ga===m.ga&&x.gb===m.gb)&&!confirm('Yon match menm jan an egziste deja. Sove l kanmenm?'))return;
+if(!editId&&D.matches.some(x=>x.date===m.date&&nk(x.opp)===nk(m.opp)&&x.ga===m.ga&&x.gb===m.gb)&&!(await ask('Match sa a egziste deja\n\nYon match menm jan an (menm dat, advèsè ak rezilta) egziste deja. Sove l kanmenm?',{ok:'Sove kanmenm'})))return;
 const i=D.matches.findIndex(x=>x.id===m.id);i>=0?D.matches[i]=m:D.matches.push(m);m.players.forEach(p=>{const s=D.squad.find(x=>nk(x.name)===nk(p.name));if(!s)D.squad.push({id:nid(),name:p.name,pos:p.pos,num:'',nat:'',ovr:''})});
 save();resetForm();go('list')}
 function edit(id){const m=D.matches.find(x=>x.id===id);editId=id;go('match');resetForm();editId=id;$('ft').textContent='Modifye match';
 $('date').value=m.date;$('comp').value=m.comp;$('opp').value=m.opp;$('oppu').value=m.oppu;$('ga').value=m.ga;$('gb').value=m.gb;$('note').value=m.note||'';$('motm').value=m.motm||'';
 ST.forEach(([,k])=>{$('s_'+k+'_a').value=m.st[k][0];$('s_'+k+'_b').value=m.st[k][1]});
 $('goals').innerHTML='';m.goals.forEach(g=>addGoal(g));$('subs').innerHTML='';(m.subs||[]).forEach(x=>addSub(x));$('mlen').value=m.len||90;$('mform').value=m.form||'';$('plrs').innerHTML='';m.players.forEach(p=>addP(p));$('oplrs').innerHTML='';(m.op||[]).forEach(p=>addP(p,'oplrs'))}
-function del(id){if(confirm('Efase match sa a?')){D.matches=D.matches.filter(m=>m.id!==id);save();render()}}
+async function del(id){if(await ask('Efase match sa a?\n\nAksyon sa a pa ka defèt.',{ok:'Efase',danger:true})){D.matches=D.matches.filter(m=>m.id!==id);save();render()}}
 const res=m=>m.ga>m.gb?'W':m.ga<m.gb?'L':'D';
 const rl={W:'Viktwa',D:'Match nil',L:'Defèt'};
 
@@ -248,7 +274,7 @@ const hd=l=>`<tr><th class="rk">#</th><th>Jwè</th><th>${l}</th></tr>`,top=(k,l)
 const best=hd('Nòt')+(P.filter(p=>p.rn).sort((a,b)=>b.avg-a.avg).slice(0,3).map((p,i)=>`<tr><td class="rk">${i+1}</td><td>${esc(p.name)}</td><td>${p.avg.toFixed(1)}</td></tr>`).join('')||'<tr><td colspan=3 class="emp">Pa gen done</td></tr>');
 $('home').innerHTML=`${seasonBar()}<div class="card"><div class="kp">${kt(M.length,'Match','#3d5a47','#eef3ec',IC.ball)}${kt(w,'Viktwa','#0f7b3e','#e1f2e7',IC.cup)}${kt(d,'Nil','#6b6b6b','#eeeeee',IC.eq)}${kt(l,'Defèt','#b3261e','#f8e3e1',IC.x)}</div>
 <div class="kp g2">${kt(gf,'Gòl make','#1565c0','#e3eefb',IC.goal)}${kt(ga,'Gòl resevwa','#c8901a','#fbf1dc',IC.shield)}${kt((gf-ga>0?'+':'')+(gf-ga),'Diferans','#0a4d27','#e1f2e7',IC.diff)}${kt(M.length?(gf/M.length).toFixed(1):0,'Gòl pa match','#6a3fb5','#efe8fa',IC.bars)}</div></div>
-${bkCard()}${nextCard()}${clubStats()}${moreStats()}${diffCard()}${formCard(M)}${recCard(M)}${hotCard(M)}${periodCard(M)}${chartCard(M)}${M.length?'':'<div class="card emp">Poko gen match. Ale nan “+ Match” pou kòmanse.</div>'}
+${bkCard()}${homeCash()}${nextCard()}${clubStats()}${moreStats()}${diffCard()}${formCard(M)}${recCard(M)}${hotCard(M)}${periodCard(M)}${chartCard(M)}${M.length?'':'<div class="card emp">Poko gen match. Ale nan “+ Match” pou kòmanse.</div>'}
 <div class="card"><h3>Plis match jwe</h3><table class="tb2">${top('n','Match')}</table></div>
 <div class="card"><h3>Meyè atakan</h3><table class="tb2">${top('g','Gòl')}</table></div>
 <div class="card"><h3>Meyè pasè</h3><table class="tb2">${top('a','Pas')}</table></div>
@@ -257,7 +283,7 @@ const L=M.filter(m=>(lf==='all'||res(m)===lf)&&nk(m.opp+' '+m.oppu).includes(nk(
 $('list').innerHTML=listBar()+(L.length?L.map(m=>`<div class="card"><div class="m cl" onclick="openSheet(${m.id})">${oav(m.opp)}<div style="flex:1"><b>${esc(D.team.name)} ${m.ga} - ${m.gb} ${esc(m.opp)}</b><br><small style="color:var(--mu)">${m.date} · ${sn(m)} · ${esc(m.comp)}${m.oppu?' · '+esc(m.oppu):''}</small></div><span class="tag ${res(m)}">${res(m)==='W'?'V':res(m)==='L'?'D':'N'}</span><b style="color:var(--mu);font-size:20px;padding:0 2px">⋮</b></div>
 ${detail(m)}</div>`).join(''):'<div class="card emp">Pa gen match ankò.</div>');
 $('pl').innerHTML=plHTML();
-$('club').innerHTML=cloudCard()+motmCard()+seasonCfg()+clubHTML();$('tname').value=D.team.name;$('tuser').value=D.team.user;$('tleague').value=D.team.league;$('tcoach').value=D.team.coach;$('tcn').value=D.team.coachNat;$('tform').value=D.team.formation||'';$('tstad').value=D.team.stadium||'';$('tfd').value=D.team.founded||'';$('tcol').value=D.team.colors||'';$('tcap').value=D.team.captain||'';$('ttac').value=D.team.tactics||''}
+$('club').innerHTML=cloudCard()+motmCard()+seasonCfg()+clubHTML();$('tname').value=D.team.name;$('tuser').value=D.team.user;$('tleague').value=D.team.league;$('tcoach').value=D.team.coach;$('tcn').value=D.team.coachNat;$('tform').value=D.team.formation||'';$('tstad').value=D.team.stadium||'';$('tfd').value=D.team.founded||'';$('tcol').value=D.team.colors||'';$('tcap').value=D.team.captain||'';$('ttac').value=D.team.tactics||'';if(tmOpen)$('tmc').innerHTML=cashCard()+clubHTML('transfers');$('trb').style.right=cloud.user?'100px':'56px'}
 
 // article
 function fillSel(){const cur=$('asel').value;$('asel').innerHTML=[...D.matches].sort((a,b)=>b.date.localeCompare(a.date)).map(m=>`<option value="${m.id}">${m.date} · ${esc(m.opp)} ${m.ga}-${m.gb}</option>`).join('');if(cur)$('asel').value=cur}
@@ -367,7 +393,7 @@ function copyArt(){const t=$('atxt').textContent;(navigator.clipboard?navigator.
 // settings & backup
 function saveCfg(){Object.assign(D.team,{name:$('tname').value,user:$('tuser').value,league:$('tleague').value,coach:$('tcoach').value,coachNat:$('tcn').value,formation:$('tform').value,stadium:$('tstad').value,founded:$('tfd').value,colors:$('tcol').value,captain:$('tcap').value,tactics:$('ttac').value});save();render();alert('Sove!')}
 function exp(){D.lastExp=Date.now();save();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}));a.download='fc-mobile-'+new Date().toISOString().slice(0,10)+'.json';a.click()}
-function imp(i){const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!x.matches)throw 0;if(confirm('Ranplase done aktyèl yo?')){D=x;D.squad=D.squad||[];D.team=Object.assign({logo:'',coach:'',coachNat:'',formation:''},D.team);save();render()}}catch(e){alert('Fichye pa valid.')}};r.readAsText(f)}
+function imp(i){const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=async()=>{try{const x=JSON.parse(r.result);if(!x.matches)throw 0;if(await ask('Ranplase done aktyèl yo?\n\nDone ki sou aparèy la ap ranplase pa sa ki nan fichye a.',{ok:'Ranplase',danger:true})){D=x;D.squad=D.squad||[];D.team=Object.assign({logo:'',coach:'',coachNat:'',formation:''},D.team);save();render()}}catch(e){alert('Fichye pa valid.')}};r.readAsText(f)}
 
 function rd(id){const seen=new Set();return [...$(id).children].map(r=>{const i=r.querySelectorAll('input,select');const n=i[0].value.trim();const s=id==='plrs'&&D.squad.find(x=>nk(x.name)===nk(n));return{name:s?s.name:n,pos:i[1].value,r:+i[2].value||0,g:+i[3].value||0,a:+i[4].value||0,bn:r.dataset.bn?1:0}}).filter(p=>p.name&&!seen.has(nk(p.name))&&seen.add(nk(p.name)))}
 function loadSquad(){[...$('plrs').children].filter(r=>!r.querySelector('input').value).forEach(r=>r.remove());const have=new Set([...$('plrs').children].map(r=>nk(r.querySelector('input').value)));D.squad.forEach(s=>{if(!have.has(nk(s.name)))addP({name:s.name,pos:s.pos})})}
@@ -382,7 +408,7 @@ if(D.squad.find(x=>nk(x.name)===nk(n)&&x.id!==sqEdit)){alert('Jwè sa a deja nan
 if(sqEdit){const s=D.squad.find(x=>x.id===sqEdit);D.matches.forEach(m=>m.players.forEach(p=>{if(nk(p.name)===nk(s.name))p.name=n}));Object.assign(s,o)}else D.squad.push({id:nid(),...o});
 sqEdit=null;save();render()}
 function editSq(id){sqEdit=id;render();const s=D.squad.find(x=>x.id===id);$('qn').value=s.name;$('qp').value=s.pos;$('qu').value=s.num;$('qt').value=s.nat;$('qo').value=s.ovr;$('qi').checked=!!s.inj;$('qa').value=(s.alt||[]).join(', ');$('qn').scrollIntoView()}
-function delSq(id){const s=D.squad.find(x=>x.id===id);if(!confirm('Efase '+s.name+' ak tout stats li nan match yo?'))return;D.matches.forEach(m=>m.players=m.players.filter(p=>nk(p.name)!==nk(s.name)));D.squad=D.squad.filter(x=>x.id!==id);sqEdit=null;save();render()}
+async function delSq(id){const s=D.squad.find(x=>x.id===id);if(!(await ask('Efase '+s.name+'?\n\nTout stats li nan match yo ap efase tou.',{ok:'Efase',danger:true})))return;D.matches.forEach(m=>m.players=m.players.filter(p=>nk(p.name)!==nk(s.name)));D.squad=D.squad.filter(x=>x.id!==id);sqEdit=null;save();render()}
 function setLogo(i){const f=i.files[0];if(!f)return;const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=128;const s=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,128,128);D.team.logo=c.toDataURL('image/png');save();render()};im.src=URL.createObjectURL(f)}
 const IC={ball:'<circle cx="12" cy="12" r="9"/><path d="M12 8l3.5 2.5-1.3 4h-4.4l-1.3-4z"/>',cup:'<path d="M8 4h8v5a4 4 0 01-8 0z"/><path d="M8 6H4v2a3 3 0 003 3M16 6h4v2a3 3 0 01-3 3M12 13v4M8 20h8"/>',eq:'<path d="M5 9h14M5 15h14"/>',x:'<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>',goal:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',diff:'<path d="M8 4v16M8 4L4 8M8 4l4 4M16 20V4M16 20l-4-4M16 20l4-4"/>',bars:'<path d="M5 20v-8M12 20V5M19 20v-9"/>'};
 const kt=(v,l,c,t,d)=>`<div class="kt" style="--c:${c};--t:${t}"><i><svg viewBox="0 0 24 24">${d}</svg></i><b>${v}</b><span>${l}</span></div>`;
@@ -409,17 +435,31 @@ function goalProg(x){let t=+x.target,mt=x.metric;if(!mt||mt==='Manyèl'||!t){con
 if(x.metric==='Viktwa')c=M.filter(m=>res(m)==='W').length;else if(x.metric==='Gòl make')c=M.reduce((a,m)=>a+m.ga,0);else if(x.metric==='Match jwe')c=M.length;else if(x.metric==='Match san gòl')c=M.filter(m=>m.gb===0).length;else return null;
 return{c,t,m:mt}}
 
-function clubHTML(){return Object.entries(COL).map(([k,c])=>{const L=D[k].slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+const txNet=()=>(D.transfers||[]).reduce((s,x)=>s+(x.type==='Vann'?1:x.type==='Achte'?-1:0)*(+x.coins||0),0);
+const cashBal=()=>(+D.team.cashStart||0)+txNet();
+const fmC=n=>Number(n).toLocaleString()+' koin';
+const cashCol=()=>cashBal()<0?'#b3261e':'var(--g)';
+let cashEdit=false;
+function cashStat(){const b=cashBal();return b>0?{t:'✅ Gen kòb',c:'#0f7b3e',bg:'#e1f2e7'}:{t:'💸 Fayit',c:'#b3261e',bg:'#f8e3e1'}}
+const cashBadge=()=>{const t=cashStat();return `<span style="display:inline-block;padding:3px 12px;border-radius:99px;font-weight:700;font-size:13px;color:${t.c};background:${t.bg}">${t.t}</span>`};
+function saveCash(){const v=$('cash_in').value;if(v===''||isNaN(+v)){alert('Mete kantite koin klèb la genyen.');return}D.team.cashStart=+v-txNet();D.team.cashSet=1;cashEdit=false;save();render();alert('Sove! Balans klèb la mete ajou.')}
+function cashCard(){const set=!!D.team.cashSet,ed=!set||cashEdit;return `<div class="card"><h3>💰 Balans klèb la</h3><div style="text-align:center;margin:6px 0 10px"><b style="font:700 32px 'Arial Narrow',Impact,sans-serif;color:${set?cashCol():'var(--mu)'}">${set?fmC(cashBal()):'Poko mete'}</b>${set?`<br>${cashBadge()}<br><small style="color:var(--mu)">Li ajiste otomatikman ak chak achte ak vann ou anrejistre.</small>`:''}</div>${ed?`<label>Kantite koin klèb la genyen kounye a</label><input id="cash_in" type="number" inputmode="numeric" placeholder="Egz: 250000" value="${set?cashBal():''}"><button class="btn" onclick="saveCash()">Mete balans lan</button>${set?'<button class="btn s" onclick="cashEdit=false;render()">Anile</button>':''}`:'<div style="text-align:center"><button class="btn s" style="margin:0" onclick="cashEdit=true;render()">✏️ Modifye balans</button></div>'}</div>`}
+function homeCash(){const set=!!D.team.cashSet;return `<div class="card m cl" onclick="openTM()"><div><small style="color:var(--mu)">Balans klèb la</small><br><b style="font-size:20px;color:${set?cashCol():'var(--mu)'}">${set?fmC(cashBal()):'Poko mete · klike pou ajoute'}</b>${set?' '+cashBadge():''}</div><span style="font-size:24px">💰</span></div>`}
+let tmOpen=false;
+function openTM(){tmOpen=true;$('tmk').hidden=false;render();$('tmk').scrollTop=0}
+function closeTM(){tmOpen=false;$('tmk').hidden=true}
+function clubHTML(only){return Object.entries(COL).filter(([k])=>only?k===only:k!=='transfers').map(([k,c])=>{const L=D[k].slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
 return `<div class="card"><h3>${c.t}</h3>${c.sum?c.sum():''}${L.map(x=>`<div class="m" style="padding:6px 0;border-bottom:1px solid var(--ln)"><span>${c.row(x)}</span><span style="white-space:nowrap">${c.act?c.act(k,x):''}<button class="btn s sm" style="margin:0" onclick="cdel('${k}',${x.id})">×</button></span></div>`).join('')||'<div class="emp">Pa gen anyen ankò.</div>'}
 ${c.pre?c.pre():''}<div class="r2" style="margin-top:8px">${c.f.map(([f,l,ty])=>ty&&ty.startsWith('s:')?`<select id="${k}_${f}">${ty.slice(2).split(',').map(o=>`<option value="${o}">${o||'— '+l+' —'}</option>`).join('')}</select>`:`<input id="${k}_${f}" type="${ty||'text'}" placeholder="${l}" title="${l}"${ty==='date'?` value="${TD()}"`:''}>`).join('')}</div><button class="btn" onclick="cadd('${k}')">Ajoute</button></div>`}).join('')}
 function pickSell(id){const q=D.squad.find(x=>x.id==id);if(!q)return;$('transfers_type').value='Vann';$('transfers_player').value=q.name;$('transfers_pos').value=q.pos;$('transfers_ovr').value=q.ovr||'';$('transfers_coins').focus()}
-function cadd(k){const c=COL[k],o={id:nid()};c.f.forEach(([f])=>o[f]=$(k+'_'+f).value.trim());if(!o[c.req]){alert('Ranpli chan prensipal la.');return}
+async function cadd(k){const c=COL[k],o={id:nid()};c.f.forEach(([f])=>o[f]=$(k+'_'+f).value.trim());if(!o[c.req]){alert('Ranpli chan prensipal la.');return}
 if(k==='transfers'&&(o.type==='Achte'||o.type==='Lib')&&!o.pos){alert('Chwazi plas egzak jwè a jwe a.');return}
+if(k==='transfers'&&o.type==='Achte'&&D.team.cashSet&&(+o.coins||0)>cashBal()&&!(await ask('Balans pa ase\n\nPri a ('+fmC(+o.coins)+') depase balans klèb la ('+fmC(cashBal())+'). Achte l kanmenm?',{ok:'Achte kanmenm',danger:true})))return;
 D[k].push(o);if(k==='transfers'&&(o.type==='Achte'||o.type==='Lib'))addToSquad(o);
-if(k==='transfers'&&o.type==='Vann'){const q=D.squad.find(x=>nk(x.name)===nk(o.player));if(q&&confirm('Retire '+q.name+' nan efektif la kounye a ke w vann li?')){D.squad=D.squad.filter(x=>x.id!==q.id);if(D.lineup){D.lineup.xi=(D.lineup.xi||[]).map(i=>i===q.id?'':i);D.lineup.bench=(D.lineup.bench||[]).filter(i=>i!==q.id)}}}
+if(k==='transfers'&&o.type==='Vann'){const q=D.squad.find(x=>nk(x.name)===nk(o.player));if(q&&(await ask('Retire '+q.name+'?\n\nW ap vann li. Ou vle retire l nan efektif la tou?',{ok:'Retire l',cancel:'Kite l'}))){D.squad=D.squad.filter(x=>x.id!==q.id);if(D.lineup){D.lineup.xi=(D.lineup.xi||[]).map(i=>i===q.id?'':i);D.lineup.bench=(D.lineup.bench||[]).filter(i=>i!==q.id)}}}
 save();render()}
 function addToSquad(o){const q=D.squad.find(x=>nk(x.name)===nk(o.player));if(q){if(o.pos)q.pos=o.pos;if(o.ovr)q.ovr=o.ovr}else D.squad.push({id:nid(),name:o.player,pos:o.pos,num:'',nat:'',ovr:o.ovr||''})}
-function cdel(k,id){if(confirm('Efase?')){D[k]=D[k].filter(x=>x.id!==id);save();render()}}
+async function cdel(k,id){if(await ask('Efase eleman sa a?',{ok:'Efase',danger:true})){D[k]=D[k].filter(x=>x.id!==id);save();render()}}
 function ctog(id){const x=D.goals.find(g=>g.id===id);x.done=!x.done;save()}
 function playFx(id){const x=D.fixtures.find(f=>f.id===id);go('match');resetForm();$('date').value=x.date;$('opp').value=x.opp;if(x.comp)$('comp').value=x.comp;D.fixtures=D.fixtures.filter(f=>f.id!==id);save()}
 function nextCard(){ens();const F=D.fixtures.slice().sort((a,b)=>a.date.localeCompare(b.date));const x=F.find(f=>f.date>=TD())||F[0];if(!x)return'';return `<div class="card m"><div><small style="color:var(--mu)">Pwochen match</small><br><b>${esc(D.team.name)} vs ${esc(x.opp)}</b><br><small>${x.date}${x.comp?' · '+esc(x.comp):''}</small></div><button class="btn" style="margin:0" onclick="playFx(${x.id})">Jwe</button></div>`}
@@ -525,7 +565,7 @@ function setSlot(i,v){const L=ensL();L.xi[i]=v?+v:'';L.bench=L.bench.filter(x=>x
 function setSlotPos(i,v){ensL().pos[i]=v;save();render()}
 function addBench(v){if(!v)return;const L=ensL();if(L.bench.length>=7){alert('Ban an gen 7 plas maksimòm.');return}L.bench.push(+v);save();render()}
 function delBench(id){const L=ensL();L.bench=L.bench.filter(x=>x!==id);save();render()}
-function clearXI(){if(!confirm('Vide 11 depa yo ak ban an?'))return;const L=ensL();L.xi=Array(11).fill('');L.bench=[];save();render()}
+async function clearXI(){if(!(await ask('Vide line-up lan?\n\n11 depa yo ak ban an ap vid.',{ok:'Vide',danger:true})))return;const L=ensL();L.xi=Array(11).fill('');L.bench=[];save();render()}
 function loadLineup(){[...$('plrs').children].filter(r=>!r.querySelector('input').value).forEach(r=>r.remove());const have=new Set([...$('plrs').children].map(r=>nk(r.querySelector('input').value))),L=ensL();
 L.xi.forEach((id,i)=>{const q=D.squad.find(x=>x.id===id);if(q&&!have.has(nk(q.name)))addP({name:q.name,pos:L.pos[i]})});
 L.bench.forEach(id=>{const q=D.squad.find(x=>x.id===id);if(q&&!have.has(nk(q.name)))addP({name:q.name,pos:q.pos,bn:1})});$('mform').value=L.f}
@@ -563,12 +603,33 @@ function seasonBar(){const L=D.matches.length;if(!L)return'';const cur=Math.floo
 const S=[...new Set(D.matches.map(sn))].sort((a,b)=>parseInt(a.slice(6))-parseInt(b.slice(6)));
 return `<div class="card"><div class="m"><span>Sezon ${cur} · <b>${n}/${SL()}</b> match</span>${S.length>1?`<select style="width:auto" onchange="sf=this.value;render()"><option value="all">Tout sezon yo</option>${S.map(s=>`<option${sf===s?' selected':''}>${esc(s)}</option>`).join('')}</select>`:''}</div><div style="height:6px;background:var(--ln);border-radius:3px;margin-top:8px;overflow:hidden"><i style="display:block;height:100%;width:${Math.min(100,n*100/SL())}%;background:var(--g)"></i></div></div>`}
 const gp=()=>{try{return localStorage.getItem('fcm_pin')||''}catch(e){return''}};
-function drawDots(){$('ld').innerHTML=[0,1,2,3].map(i=>`<i class="${i<pinBuf.length?'f':''}"></i>`).join('')}
-function pk(d){if(d==='<')pinBuf=pinBuf.slice(0,-1);else if(pinBuf.length<4)pinBuf+=d;drawDots();
-if(pinBuf.length===4){if(pinBuf===gp()){$('lock').hidden=true;pinBuf='';drawDots()}else{$('lk').classList.add('shake');setTimeout(()=>{$('lk').classList.remove('shake');pinBuf='';drawDots()},400)}}}
-function lockInit(){if(!gp())return;$('lkp').innerHTML=['1','2','3','4','5','6','7','8','9','','0','<'].map(k=>k===''?'<span></span>':`<button onclick="pk('${k}')">${k==='<'?'⌫':k}</button>`).join('');$('lock').hidden=false;drawDots()}
-function savePin(){const v=$('tpin').value;if(!/^\d{4}$/.test(v)){alert('Kòd la dwe gen 4 chif.');return}try{localStorage.setItem('fcm_pin',v)}catch(e){}$('tpin').value='';alert('Kòd la sove.')}
-function rmPin(){try{localStorage.removeItem('fcm_pin')}catch(e){}alert('Kòd la retire.')}
+const PHok=()=>!!(window.crypto&&crypto.subtle&&window.TextEncoder);
+const hx=u=>[...new Uint8Array(u)].map(x=>x.toString(16).padStart(2,'0')).join('');
+const PH=async(pin,salt)=>{const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pin),'PBKDF2',false,['deriveBits']);return hx(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:new TextEncoder().encode(salt),iterations:150000},k,256))};
+const pinRec=()=>{try{return JSON.parse(localStorage.getItem('fcm_pinh')||'null')}catch(e){return null}};
+const hasPin=()=>!!(pinRec()||gp());
+const pinLen=()=>{const r=pinRec();return r?r.n:(gp().length||4)};
+async function pinCheck(v){const r=pinRec();if(r){try{return (await PH(v,r.s))===r.h}catch(e){return false}}return !!gp()&&v===gp()}
+async function pinStore(v){if(PHok()){const s=hx(crypto.getRandomValues(new Uint8Array(12)));localStorage.setItem('fcm_pinh',JSON.stringify({s,h:await PH(v,s),n:v.length}));localStorage.removeItem('fcm_pin')}else{localStorage.setItem('fcm_pin',v);localStorage.removeItem('fcm_pinh')}}
+const pfGet=()=>{try{return JSON.parse(localStorage.getItem('fcm_pf')||'{}')}catch(e){return{}}};
+const pfSet=o=>{try{localStorage.setItem('fcm_pf',JSON.stringify(o))}catch(e){}};
+const lockLeft=()=>Math.max(0,Math.ceil(((pfGet().u||0)-Date.now())/1000));
+let lkT=null,pinBusy=false,hideT=0;
+function drawDots(){$('ld').innerHTML=[...Array(pinLen()).keys()].map(i=>`<i class="${i<pinBuf.length?'f':''}"></i>`).join('')}
+function lockTick(){clearInterval(lkT);const m=$('lkm');const f=()=>{const l=lockLeft();if(l>0){m.textContent='Twòp move tantativ. Tann '+(l>=60?Math.ceil(l/60)+' min':l+' s')+'.';m.dataset.w='1';return true}if(m.dataset.w==='1'){m.textContent='';m.dataset.w=''}return false};if(f())lkT=setInterval(()=>{if(!f())clearInterval(lkT)},1000)}
+function pk(d){if(pinBusy||lockLeft()>0)return;if(d==='<')pinBuf=pinBuf.slice(0,-1);else if(pinBuf.length<pinLen())pinBuf+=d;drawDots();if(pinBuf.length===pinLen())pinTry()}
+async function pinTry(){pinBusy=true;const v=pinBuf;let ok=false;try{ok=await pinCheck(v)}catch(e){}
+if(ok){if(!pinRec()&&gp()&&PHok()){try{await pinStore(v)}catch(e){}}pfSet({});clearInterval(lkT);$('lkm').textContent='';$('lock').hidden=true;pinBuf='';drawDots()}
+else{const f=pfGet(),n=(f.n||0)+1,o={n,u:f.u||0};if(n%5===0)o.u=Date.now()+Math.min(900,30*Math.pow(2,n/5-1))*1000;pfSet(o);$('lk').classList.add('shake');
+setTimeout(()=>{$('lk').classList.remove('shake');pinBuf='';drawDots();if(lockLeft()>0)lockTick();else $('lkm').textContent=(5-n%5)+' tantativ rete.'},400)}
+pinBusy=false}
+function lockInit(){if(!hasPin())return;$('lkp').innerHTML=['1','2','3','4','5','6','7','8','9','','0','<'].map(k=>k===''?'<span></span>':`<button onclick="pk('${k}')">${k==='<'?'⌫':k}</button>`).join('');$('lock').hidden=false;pinBuf='';drawDots();lockTick()}
+async function savePin(){const v=$('tpin').value,c=$('tpin0').value;if(!/^\d{4,6}$/.test(v)){alert('Kòd la dwe gen 4 a 6 chif.');return}
+if(hasPin()&&!(await pinCheck(c))){alert('Kòd aktyèl la pa kòrèk.');return}
+if(/^(\d)\1+$/.test(v)||'0123456789'.includes(v)||'9876543210'.includes(v)){alert('Kòd la twò senp (egz: 1111, 1234). Chwazi yon lòt.');return}
+try{await pinStore(v)}catch(e){alert('Sove a echwe.');return}
+$('tpin').value='';$('tpin0').value='';pfSet({});alert('Kòd la sove.')}
+async function rmPin(){if(!hasPin()){alert('Pa gen kòd pou retire.');return}if(!(await pinCheck($('tpin0').value))){alert('Antre kòd aktyèl la nan jaden an anvan.');return}try{localStorage.removeItem('fcm_pin');localStorage.removeItem('fcm_pinh')}catch(e){}$('tpin0').value='';alert('Kòd la retire.')}
 let lf='all',lq='';
 function listBar(){return `<div class="card r2"><select onchange="lf=this.value;render()">${[['all','Tout rezilta'],['W','Viktwa'],['D','Nil'],['L','Defèt']].map(([v,l])=>`<option value="${v}"${lf===v?' selected':''}>${l}</option>`).join('')}</select><input placeholder="Chèche advèsè" value="${esc(lq)}" onchange="lq=this.value;render()"></div>`}
 function fmCard(M){if(!M.length)return'';const F={},df=(D.lineup&&FM[D.lineup.f]?D.lineup.f:FM[D.team.formation]?D.team.formation:'4-3-3');let assumed=0;M.forEach(m=>{const f=m.form&&FM[m.form]?m.form:(assumed++,df);const o=F[f]||(F[f]={f,p:0,W:0,D:0,L:0,gf:0,ga:0});o.p++;o[res(m)]++;o.gf+=m.ga;o.ga+=m.gb});
@@ -585,11 +646,11 @@ $('mform').innerHTML='<option value="">— Pa presize —</option>'+Object.keys(
 
 // ================= FIREBASE (sinkwonizasyon nyaj) =================
 // 1) Kreye yon pwojè sou https://console.firebase.google.com  2) Ajoute yon "Web app"  3) Kopye valè yo isit la:
-const APP_VERSION='1.3.0';
+const APP_VERSION='1.5.0';
 const FB_CONFIG={apiKey:"AIzaSyAg2h7SVDOfQw2auz-0EWN_ez4Qfl8RTiw",authDomain:"wilgens-fc-dad7b.firebaseapp.com",projectId:"wilgens-fc-dad7b",storageBucket:"wilgens-fc-dad7b.firebasestorage.app",messagingSenderId:"879733723034",appId:"1:879733723034:web:a429a237460c0df8be3423"};
 const FBV='10.14.1',FB_OK=()=>/^https?:$/.test(location.protocol)&&!!FB_CONFIG.apiKey&&!/VOTRE|YOUR|XXX/i.test(FB_CONFIG.apiKey);
 let FB=null,cloud={user:null,msg:'',em:'',last:0,load:false},pushT=null,unsub=null,applying=false;
-const fbErr=e=>({'auth/invalid-credential':'Imèl oswa modpas pa kòrèk.','auth/wrong-password':'Modpas la pa kòrèk.','auth/user-not-found':'Pa gen kont ak imèl sa a.','auth/email-already-in-use':'Imèl sa a gen yon kont deja. Konekte.','auth/weak-password':'Modpas la twò kout (6 karaktè minimòm).','auth/invalid-email':'Imèl la pa valid.','auth/popup-blocked':'Navigatè a bloke fenèt Google la.','auth/popup-closed-by-user':'Ou fèmen fenèt Google la.','auth/network-request-failed':'Pa gen rezo.','auth/too-many-requests':'Twòp tantativ. Eseye pita.','permission-denied':'Règ Firestore yo refize aksè (gade README, etap règ yo).','unavailable':'Sèvè a pa disponib kounye a.'}[e.code]||('Erè: '+(e.code||e.message)));
+const fbErr=e=>({'auth/invalid-credential':'Imèl oswa modpas pa kòrèk.','auth/wrong-password':'Modpas la pa kòrèk.','auth/user-not-found':'Pa gen kont ak imèl sa a.','auth/email-already-in-use':'Imèl sa a gen yon kont deja. Konekte.','auth/weak-password':'Modpas la twò fèb (8 karaktè min., lèt + chif).','auth/invalid-email':'Imèl la pa valid.','auth/popup-blocked':'Navigatè a bloke fenèt Google la.','auth/popup-closed-by-user':'Ou fèmen fenèt Google la.','auth/network-request-failed':'Pa gen rezo.','auth/too-many-requests':'Twòp tantativ. Eseye pita.','permission-denied':'Règ Firestore yo refize aksè (gade README, etap règ yo).','unavailable':'Sèvè a pa disponib kounye a.'}[e.code]||('Erè: '+(e.code||e.message)));
 async function fbInit(){if(!FB_OK())return;
 try{const b='https://www.gstatic.com/firebasejs/'+FBV+'/';const [a,au,fs]=await Promise.all([import(b+'firebase-app.js'),import(b+'firebase-auth.js'),import(b+'firebase-firestore.js')]);
 const app=a.initializeApp(FB_CONFIG);FB={au,fs,auth:au.getAuth(app),db:fs.getFirestore(app)};
@@ -604,7 +665,7 @@ if(D.cloudUid&&String(D.cloudUid).includes('@'))D.cloudUid=undefined;
 if(D.cloudUid&&D.cloudUid!==uid){try{localStorage.setItem('fcm_bk_'+D.cloudUid,JSON.stringify(D))}catch(e){}applying=true;D=freshD();try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}applying=false}
 if(snap.exists()){const r=snap.data(),hasLocal=(D.matches||[]).length>0||(D.squad||[]).length>0;
  if(hasLocal&&D.cloudUid!==uid&&r.data!==pack().data){
-  if(confirm('Gen done nan nyaj ak done sou telefòn sa a.\n\nOK = itilize done nyaj la (done telefòn lan sove nan yon backup).\nAnile = voye done telefòn lan sou nyaj la.')){try{localStorage.setItem('fcm_backup',JSON.stringify(D))}catch(e){}applyRemote(r)}else{D.cloudUid=uid;await cloudSend(true)}}
+  if((await ask('Gen done nan nyaj ak done sou telefòn sa a.\n\nKi done ou vle itilize? (Done telefòn lan ap sove nan yon backup.)',{ok:'Itilize done nyaj la',cancel:'Voye done telefòn lan'}))){try{localStorage.setItem('fcm_backup',JSON.stringify(D))}catch(e){}applyRemote(r)}else{D.cloudUid=uid;await cloudSend(true)}}
  else if((+r.updated||0)>(D.updated||0))applyRemote(r);
  else if((D.updated||0)>(+r.updated||0)){D.cloudUid=uid;await cloudSend(true)}
  else D.cloudUid=uid}
@@ -622,9 +683,9 @@ try{cloud.msg='...';mode==='up'?await FB.au.createUserWithEmailAndPassword(FB.au
 async function cloudGoogle(){if(!FB)return;try{await FB.au.signInWithPopup(FB.auth,new FB.au.GoogleAuthProvider())}catch(e){cloud.msg=fbErr(e);render()}}
 async function cloudReset(){const em=($('cl_em').value||'').trim();cloud.em=em;if(!em){alert('Mete imèl la anvan.');return}try{await FB.au.sendPasswordResetEmail(FB.auth,em);cloud.msg='Imèl pou chanje modpas la voye.'}catch(e){cloud.msg=fbErr(e)}render()}
 async function cloudOut(){if(!FB||!cloud.user)return;
-if(!confirm('Dekonekte?\n\nDone ou yo sove nan nyaj la. Telefòn lan ap vid pou pwochen moun ki konekte.'))return;
+if(!(await ask('Dekonekte?\n\nDone ou yo sove nan nyaj la. Telefòn lan ap vid pou pwochen moun ki konekte.',{ok:'Dekonekte',danger:true})))return;
 clearTimeout(pushT);await cloudSend(true);
-if(!/^Sinkwonize/.test(cloud.msg)&&!confirm('Done yo pa t ka sove nan nyaj la ('+cloud.msg+').\n\nDekonekte kanmèm? Yon backup rete sou telefòn lan.'))return;
+if(!/^Sinkwonize/.test(cloud.msg)&&!(await ask('Done yo pa t ka sove nan nyaj la\n\n'+cloud.msg+'\n\nDekonekte kanmèm? Yon backup rete sou telefòn lan.',{ok:'Dekonekte kanmèm',danger:true})))return;
 const uid=cloud.user.uid;try{localStorage.setItem('fcm_bk_'+uid,JSON.stringify(D))}catch(e){}
 cloudStop();applying=true;try{D=freshD();try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}await FB.au.signOut(FB.auth)}finally{applying=false}render()}
 function verBlock(){const u=cloud.user;if(!u||!u.email||!(u.providerData||[]).some(p=>p.providerId==='password'))return'';
@@ -632,7 +693,7 @@ if(u.emailVerified)return'<small style="color:var(--g)">✓ Imèl verifye</small
 return `<div style="margin:0 0 10px;padding:10px;border:1px solid var(--gold);border-radius:8px"><b>⚠️ Imèl ou poko verifye.</b><br><small style="color:var(--mu)">Louvri imèl ou (gade nan Spam tou) epi klike sou lyen verifikasyon an.</small>${cloud.vmsg?`<p style="margin:6px 0 0;font-size:13px;color:var(--mu)">${esc(cloud.vmsg)}</p>`:''}<div><button class="btn s" onclick="verSend()">Voye lyen an ankò</button><button class="btn" onclick="verCheck()">Mwen verifye li</button></div></div>`}
 async function verSend(){const u=cloud.user;if(!u)return;try{try{FB.auth.languageCode='fr'}catch(e){}await FB.au.sendEmailVerification(u);cloud.vmsg='Lyen voye sou '+u.email+'.'}catch(e){cloud.vmsg=fbErr(e)}render()}
 async function verCheck(){const u=cloud.user;if(!u)return;try{await u.reload();cloud.vmsg=u.emailVerified?'':'Imèl la poko verifye. Klike sou lyen an anvan.'}catch(e){cloud.vmsg=fbErr(e)}render()}
-function cloudCard(){const h=t=>`<div class="card"><h3>☁️ Sinkwonizasyon (Firebase)</h3>${t}<p style="margin:12px 0 0;font-size:12px;color:var(--mu)">Wilgens FC · Vèsyon ${APP_VERSION}</p></div>`;
+function cloudCard(){const h=t=>`<div class="card"><h3>☁️ Sinkwonizasyon (Firebase)</h3>${t}<p style="margin:12px 0 0;font-size:12px;color:var(--mu)">Wilgens FC · Vèsyon ${APP_VERSION} <button class="btn s sm" style="margin-left:6px" onclick="checkUpdate(true)">Verifye mizajou</button></p></div>`;
 if(!/^https?:$/.test(location.protocol))return `<p style="margin:0 0 12px;font-size:12px;color:var(--mu);text-align:center">Wilgens FC · Vèsyon ${APP_VERSION}</p>`;
 if(!FB_OK())return `<p style="margin:0 0 12px;font-size:12px;color:var(--mu);text-align:center">Wilgens FC · Vèsyon ${APP_VERSION}</p>`;
 const m=cloud.msg?`<p style="margin:8px 0 0;font-size:13px;color:${/^Sinkwonize|Mizajou/.test(cloud.msg)?'var(--g)':'var(--mu)'}">${esc(cloud.msg)}</p>`:'';
@@ -659,7 +720,7 @@ ${chooser?`<button type="button" class="au-go" onclick="authStep='form';authSw()
 ${up?'<p style="margin:0 0 12px"><button type="button" class="au-lk" onclick="authStep=\'choose\';authSw()">← Chanje metòd</button></p>':''}
 ${up?'<div class="au-f"><label>Non w</label><input id="au_n" type="text" placeholder="Wilgens Meda" autocomplete="name"></div>':''}
 <div class="au-f"><label>Imèl</label><input id="au_e" type="email" placeholder="jan@egzanp.com" autocomplete="username" value="${esc(authEm)}"></div>
-${pf('au_p',up?'Kòd sekrè (omwen 6 karaktè)':'Kòd sekrè',up?'new-password':'current-password')}
+${pf('au_p',up?'Kòd sekrè (8 karaktè min., lèt + chif)':'Kòd sekrè',up?'new-password':'current-password')}
 ${up?pf('au_p2','Konfime kòd sekrè','new-password'):''}
 <p id="au-msg" class="au-err"></p>
 <button class="au-go" id="au_go" type="submit">${up?'Kreye kont':'Antre'}</button>
@@ -674,7 +735,7 @@ function authSw(){const e=$('au_e');if(e)authEm=e.value.trim();authDraw()}
 function authEye(id,b){const i=$(id);if(!i)return;const show=i.type==='password';i.type=show?'text':'password';b.innerHTML=show?AU_EYEOFF:AU_EYE}
 async function authGo(){if(!FB_OK()){authMsg('Ouvri aplikasyon an atravè yon lyen entènèt (https) pou w ka konekte.');return}if(!FB){authMsg('Ap konekte ak sèvè a... eseye ankò nan kèk segonn.',1);fbInit();return}if(authBusy)return;const up=authMode==='up',em=($('au_e').value||'').trim(),pw=$('au_p').value,nm=up?($('au_n').value||'').trim():'';authEm=em;
 if(up&&!nm)return authMsg('Mete non ou.');if(!em||!pw)return authMsg('Mete imèl la ak kòd sekrè a.');
-if(up&&pw.length<6)return authMsg('Kòd sekrè a twò kout (6 karaktè minimòm).');if(up&&pw!==$('au_p2').value)return authMsg('De kòd sekrè yo pa menm.');
+if(up&&(pw.length<8||!/[A-Za-z]/.test(pw)||!/\d/.test(pw)))return authMsg('Kòd sekrè a dwe gen omwen 8 karaktè, ak lèt ak chif.');if(up&&pw!==$('au_p2').value)return authMsg('De kòd sekrè yo pa menm.');
 authBusy=true;$('au_go').disabled=true;$('au_go').innerHTML='<span class="au-sp"></span>Tann...';authMsg('');
 try{if(up){const c=await FB.au.createUserWithEmailAndPassword(FB.auth,em,pw);try{await FB.au.updateProfile(c.user,{displayName:nm})}catch(e){}let vm='err';try{try{FB.auth.languageCode='fr'}catch(e){}await FB.au.sendEmailVerification(c.user);vm='ok'}catch(e){}authStep='choose';cloud.user=FB.auth.currentUser;render();setTimeout(()=>alert(vm==='ok'?'Kont kreye! Nou voye yon lyen verifikasyon sou '+em+'. Louvri imèl ou (gade nan Spam tou) epi klike sou lyen an.':'Kont kreye, men nou pa t ka voye lyen verifikasyon an. Ou ka eseye ankò nan Klèb → Sinkwonizasyon.'),300)}
 else await FB.au.signInWithEmailAndPassword(FB.auth,em,pw)}
@@ -684,6 +745,15 @@ async function authReset(){if(!FB)return;const em=($('au_e').value||'').trim();a
 try{try{FB.auth.languageCode='fr'}catch(e){}await FB.au.sendPasswordResetEmail(FB.auth,em);authMsg('Si imèl sa a gen yon kont, yon lyen pou chwazi yon nouvo kòd sot voye. Gade nan Spam tou.',1)}catch(e){authMsg(e&&e.code==='auth/user-not-found'?'Si imèl sa a gen yon kont, yon lyen pou chwazi yon nouvo kòd sot voye. Gade nan Spam tou.':fbErr(e),e&&e.code==='auth/user-not-found')}}
 authShow();
 lockInit();fbInit();
+let lastChk=0,updAsked=false;
+async function checkUpdate(manual){if(!/^https?:$/.test(location.protocol)){if(manual)alert('Verifikasyon mizajou mande aplikasyon an louvri atravè yon lyen entènèt (https).');return}
+if(!manual&&(updAsked||Date.now()-lastChk<60000))return;lastChk=Date.now();
+try{const r=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/const APP_VERSION='([^']+)'/);if(!m){if(manual)alert('Pa ka li vèsyon an liy.');return}
+if(m[1]!==APP_VERSION){updAsked=true;if(await ask('Nouvo vèsyon disponib\n\nVèsyon '+m[1]+' pare (ou gen '+APP_VERSION+'). Done ou yo pa chanje.',{ok:'Mizajou kounye a',cancel:'Pita'}))applyUpdate();else updAsked=false}
+else if(manual)alert('Ou gen dènye vèsyon an ('+APP_VERSION+').')}catch(e){if(manual)alert('Pa ka verifye mizajou. Verifye entènèt ou.')}}
+async function applyUpdate(){try{if(window.caches){for(const k of await caches.keys())await caches.delete(k)}if(navigator.serviceWorker){for(const g of await navigator.serviceWorker.getRegistrations())await g.unregister()}}catch(e){}location.replace(location.pathname+'?v='+Date.now())}
+setTimeout(()=>checkUpdate(false),4000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate(false)});
 (function(){const s=$('splash');if(!s)return;if(D.team.logo){$('spl').src=D.team.logo;$('spl').hidden=false;$('spb').style.display='none'}
 $('spn').textContent='Wilgens FC';const hide=()=>{s.classList.add('out');setTimeout(()=>s.remove(),600)};s.onclick=hide;
 setTimeout(hide,matchMedia('(prefers-reduced-motion: reduce)').matches?400:1900)})();
