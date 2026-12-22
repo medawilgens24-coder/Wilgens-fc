@@ -186,7 +186,7 @@ body.dk #cf button{background:#2a3a2f}body.dk #cf button.ok{background:var(--g)}
 <h3 style="margin-top:14px">Jwè ekip ou a</h3>
 <div class="row" style="font-size:12px;color:var(--mu)"><span>Non</span><span>Pòs</span><span>Nòt</span><span>Gòl</span><span>Pas</span><span></span></div>
 <div id="plrs"></div><button class="btn s" onclick="addP()">+ Jwè</button><button class="btn s" onclick="loadSquad()">Chaje efektif mwen</button><button class="btn s" onclick="loadLineup()">Chaje line-up mwen</button>
-<h3 style="margin-top:14px">Chanjman (sibstitisyon)</h3><div class="row" style="font-size:12px;color:var(--mu);grid-template-columns:56px 1fr 1fr 36px"><span>Min</span><span>Soti ⬇️</span><span>Antre ⬆️</span><span></span></div><div id="subs"></div><button class="btn s" onclick="addSub()">+ Chanjman</button><div class="r2" style="margin-top:8px"><div><label>Dire match la (min)</label><input type="number" id="mlen" min="1" value="90"></div><div></div></div>
+<h3 style="margin-top:14px">Chanjman (sibstitisyon)</h3><div class="row" style="font-size:12px;color:var(--mu);grid-template-columns:56px 1fr 1fr 36px"><span>Min</span><span>Soti ⬇️</span><span>Antre ⬆️</span><span></span></div><div id="subs"></div><button class="btn s" onclick="addSub()">+ Chanjman</button><div class="r2" style="margin-top:8px"><div><label>Dire match la (min)</label><input type="tel" id="mlen" placeholder="90+5" value="90"></div><div></div></div>
 <h3 style="margin-top:14px">Jwè advèsè yo</h3><div id="oplrs"></div><button class="btn s" onclick="addP({},'oplrs')">+ Jwè advèsè</button>
 <label>Jwè match la</label><input id="motm" list="names"><label>Nòt pèsonèl (opsyonèl)</label><textarea id="note" rows="2"></textarea>
 <div><button class="btn" onclick="saveMatch()">Sove match la</button><button class="btn s" onclick="resetForm()">Efase fòm nan</button></div>
@@ -246,11 +246,14 @@ function go(t){document.querySelector(`nav [data-t=${t}]`).click()}
 // form
 $('stats').innerHTML=ST.map(([l,k])=>`<div class="stg"><input type="number" id="s_${k}_a"><span>${l}</span><input type="number" id="s_${k}_b"></div>`).join('');
 $('shot').onchange=e=>{const f=e.target.files[0];if(!f)return;$('pv').src=URL.createObjectURL(f);$('pv').hidden=false};
+const gm=g=>(g.min??'')+(g.add?'+'+g.add:'');
+const gmin=v=>{const [m,a]=String(v).split('+');return{min:parseInt(m)||0,add:parseInt(a)||0}};
+const mlen=v=>String(v).split('+').reduce((t,x)=>t+(parseInt(x)||0),0)||90;
 function addGoal(g={}){const d=document.createElement('div');d.className='grow';
-d.innerHTML=`<input type="number" placeholder="Min" value="${g.min??''}"><input placeholder="Mawcheur" value="${esc(g.who||'')}" list="names"><input placeholder="Pasè" value="${esc(g.ast||'')}" list="names"><select><option value="a">Ou</option><option value="b">Advèsè</option></select><button class="x" onclick="this.parentNode.remove()">×</button>`;
+d.innerHTML=`<input type="tel" placeholder="90+3" aria-label="Minit gòl" value="${gm(g)}"><input placeholder="Mawcheur" value="${esc(g.who||'')}" list="names"><input placeholder="Pasè" value="${esc(g.ast||'')}" list="names"><select><option value="a">Ou</option><option value="b">Advèsè</option></select><button class="x" onclick="this.parentNode.remove()">×</button>`;
 d.querySelector('select').value=g.side||'a';$('goals').appendChild(d)}
-function addSub(x={}){const d=document.createElement('div');d.className='grow';d.style.gridTemplateColumns='56px 1fr 1fr 36px';d.innerHTML=`<input type="number" placeholder="Min" value="${x.min??''}"><input placeholder="Ki moun ki soti" value="${esc(x.out||'')}" list="names"><input placeholder="Ki moun ki antre" value="${esc(x.inn||'')}" list="names"><button class="x" onclick="this.parentNode.remove()">×</button>`;$('subs').appendChild(d)}
-function minOf(m,name){const len=+m.len||90,k=nk(name);const pl=(m.players||[]).find(p=>nk(p.name)===k);if(pl&&pl.bn&&!(m.subs||[]).some(s=>nk(s.inn)===k))return 0;let a=0,b=len;(m.subs||[]).forEach(s=>{if(nk(s.inn)===k)a=s.min;if(nk(s.out)===k)b=s.min});return Math.max(0,b-a)}
+function addSub(x={}){const d=document.createElement('div');d.className='grow';d.style.gridTemplateColumns='56px 1fr 1fr 36px';d.innerHTML=`<input type="tel" placeholder="Min" aria-label="Minit chanjman" value="${gm(x)}"><input placeholder="Ki moun ki soti" value="${esc(x.out||'')}" list="names"><input placeholder="Ki moun ki antre" value="${esc(x.inn||'')}" list="names"><button class="x" onclick="this.parentNode.remove()">×</button>`;$('subs').appendChild(d)}
+function minOf(m,name){const len=+m.len||90,k=nk(name);const pl=(m.players||[]).find(p=>nk(p.name)===k);if(pl&&pl.bn&&!(m.subs||[]).some(s=>nk(s.inn)===k))return 0;let a=0,b=len;(m.subs||[]).forEach(s=>{if(nk(s.inn)===k)a=s.min+(s.add||0);if(nk(s.out)===k)b=s.min+(s.add||0)});return Math.max(0,b-a)}
 function addP(p={},c='plrs'){const d=document.createElement('div');d.className='row';if(p.bn)d.dataset.bn='1';
 d.innerHTML=`<input placeholder="Non" value="${esc(p.name||'')}" list="names"><select>${POS.map(x=>`<option${x===p.pos?' selected':''}>${x}</option>`).join('')}</select><input type="number" placeholder="126" value="${p.r??''}"><input type="number" value="${p.g??0}"><input type="number" value="${p.a??0}"><button class="x" onclick="this.parentNode.remove()">×</button>`;
 $(c).appendChild(d)}
@@ -268,9 +271,9 @@ $('goals').innerHTML='';$('subs').innerHTML='';$('mlen').value=90;$('mform').val
 async function saveMatch(){
 if(!$('opp').value.trim()){alert('Mete non ekip advèsè a.');return}
 const m={id:editId||Date.now(),date:$('date').value,comp:$('comp').value,opp:$('opp').value.trim(),oppu:$('oppu').value.trim(),ga:+$('ga').value||0,gb:+$('gb').value||0,note:$('note').value,motm:$('motm').value.trim(),st:{},
-goals:[...$('goals').children].map(r=>{const i=r.querySelectorAll('input,select');return{min:+i[0].value||0,who:i[1].value.trim(),ast:i[2].value.trim(),side:i[3].value}}).filter(g=>g.who).sort((a,b)=>a.min-b.min),
-players:rd('plrs'),op:rd('oplrs'),len:+$('mlen').value||90,form:$('mform').value,
-subs:[...$('subs').children].map(r=>{const i=r.querySelectorAll('input');return{min:+i[0].value||0,out:i[1].value.trim(),inn:i[2].value.trim()}}).filter(x=>x.out||x.inn).sort((a,b)=>a.min-b.min)};
+goals:[...$('goals').children].map(r=>{const i=r.querySelectorAll('input,select');return{...gmin(i[0].value),who:i[1].value.trim(),ast:i[2].value.trim(),side:i[3].value}}).filter(g=>g.who).sort((a,b)=>a.min-b.min||a.add-b.add),
+players:rd('plrs'),op:rd('oplrs'),len:mlen($('mlen').value),lenTxt:$('mlen').value.replace(/\s/g,''),form:$('mform').value,
+subs:[...$('subs').children].map(r=>{const i=r.querySelectorAll('input');return{...gmin(i[0].value),out:i[1].value.trim(),inn:i[2].value.trim()}}).filter(x=>x.out||x.inn).sort((a,b)=>a.min-b.min||a.add-b.add)};
 for(const x of m.subs){if(!x.out||!x.inn){alert('Chak chanjman bezwen jwè ki soti a ak jwè ki antre a.');return}if(nk(x.out)===nk(x.inn)){alert('Jwè ki soti a ak jwè ki antre a pa ka menm moun.');return}}
 m.subs.forEach(x=>{const pi=m.players.find(p=>nk(p.name)===nk(x.inn));if(pi)pi.bn=0;if(!m.players.some(p=>nk(p.name)===nk(x.inn))){const q=D.squad.find(z=>nk(z.name)===nk(x.inn));m.players.push({name:q?q.name:x.inn,pos:q?q.pos:'MC',r:0,g:0,a:0})}if(!m.players.some(p=>nk(p.name)===nk(x.out))){const q=D.squad.find(z=>nk(z.name)===nk(x.out));m.players.push({name:q?q.name:x.out,pos:q?q.pos:'MC',r:0,g:0,a:0})}});
 ST.forEach(([,k])=>m.st[k]=[$('s_'+k+'_a').value,$('s_'+k+'_b').value]);
@@ -280,7 +283,7 @@ save();resetForm();go('list')}
 function edit(id){const m=D.matches.find(x=>x.id===id);editId=id;go('match');resetForm();editId=id;$('ft').textContent='Modifye match';
 $('date').value=m.date;$('comp').value=m.comp;$('opp').value=m.opp;$('oppu').value=m.oppu;$('ga').value=m.ga;$('gb').value=m.gb;$('note').value=m.note||'';$('motm').value=m.motm||'';
 ST.forEach(([,k])=>{$('s_'+k+'_a').value=m.st[k][0];$('s_'+k+'_b').value=m.st[k][1]});
-$('goals').innerHTML='';m.goals.forEach(g=>addGoal(g));$('subs').innerHTML='';(m.subs||[]).forEach(x=>addSub(x));$('mlen').value=m.len||90;$('mform').value=m.form||'';$('plrs').innerHTML='';m.players.forEach(p=>addP(p));$('oplrs').innerHTML='';(m.op||[]).forEach(p=>addP(p,'oplrs'))}
+$('goals').innerHTML='';m.goals.forEach(g=>addGoal(g));$('subs').innerHTML='';(m.subs||[]).forEach(x=>addSub(x));$('mlen').value=m.lenTxt||m.len||90;$('mform').value=m.form||'';$('plrs').innerHTML='';m.players.forEach(p=>addP(p));$('oplrs').innerHTML='';(m.op||[]).forEach(p=>addP(p,'oplrs'))}
 async function del(id){if(await ask('Efase match sa a?\n\nAksyon sa a pa ka defèt.',{ok:'Efase',danger:true})){D.matches=D.matches.filter(m=>m.id!==id);save();render()}}
 const res=m=>m.ga>m.gb?'W':m.ga<m.gb?'L':'D';
 const rl={W:'Viktwa',D:'Match nil',L:'Defèt'};
@@ -335,7 +338,7 @@ o+=t(`${T} te afwonte ${O}${opu} nan ${m.comp||'yon match'} le ${m.date}. Rankon
 `${T} affrontait ${O}${opu} en ${m.comp||'match'} le ${m.date}. La rencontre s'est terminée sur le score de ${m.ga}-${m.gb}${r==='W'?`, une victoire pour ${T}`:r==='L'?`, une défaite pour ${T}`:', sans vainqueur'}${ctx.length?' · '+ctx[0]:''}.`)+'\n\n';
 // ---- deroulement
 const full=m.goals.length>0&&m.goals.length===m.ga+m.gb&&m.goals.every(g=>g.min>0);
-const nm=g=>g.who,sd=g=>g.side==='a'?T:O,mi=g=>t(`minit ${g.min}`,`${g.min}e minute`);
+const nm=g=>g.who,sd=g=>g.side==='a'?T:O,mi=g=>t(`minit ${gm(g)}`,`${gm(g)}e minute`);
 let a=0,b=0,ev=[],dec=null,lastB=null;
 if(full){m.goals.forEach(g=>{const pa=a,pb=b;g.side==='a'?a++:b++;ev.push({g,a,b});if(r==='W'&&a>b&&pa<=pb)dec=ev[ev.length-1]})}
 if(m.goals.length){
@@ -350,9 +353,9 @@ if(full){
  else if(r==='W'&&am>=3)p+=t(`Viktwa a pa janm te an danje: ${T} te domine ${am} gòl diferans. `,`La victoire n'a jamais été en danger : ${T} s'impose avec ${am} buts d'écart. `);
  if(late>0)p+=t(`${late} gòl te tonbe nan dènye minit yo (76yèm minit ak apre). `,`${late} but${late>1?'s':''} ${late>1?'sont tombés':'est tombé'} dans le dernier quart d'heure. `);
  o+=p.trim()+'\n\n';
- o+=t('Gòl yo:\n','Les buts :\n')+ev.map(e=>`• ${e.g.min}' · ${nm(e.g)} [${sd(e.g)}]${e.g.ast?t(` · pas: ${e.g.ast}`,` · passe : ${e.g.ast}`):''} → ${e.a}-${e.b}`).join('\n')+'\n\n';
+ o+=t('Gòl yo:\n','Les buts :\n')+ev.map(e=>`• ${gm(e.g)}' · ${nm(e.g)} [${sd(e.g)}]${e.g.ast?t(` · pas: ${e.g.ast}`,` · passe : ${e.g.ast}`):''} → ${e.a}-${e.b}`).join('\n')+'\n\n';
 }else{
- o+=m.goals.map(g=>`• ${g.min?g.min+"' · ":''}${nm(g)} [${sd(g)}]${g.ast?t(` · pas: ${g.ast}`,` · passe : ${g.ast}`):''}`).join('\n')+'\n\n';
+ o+=m.goals.map(g=>`• ${g.min?gm(g)+"' · ":''}${nm(g)} [${sd(g)}]${g.ast?t(` · pas: ${g.ast}`,` · passe : ${g.ast}`):''}`).join('\n')+'\n\n';
 }
 const sc={},as={};m.goals.filter(g=>g.side==='a').forEach(g=>{sc[g.who]=(sc[g.who]||0)+1;if(g.ast)as[g.ast]=(as[g.ast]||0)+1});
 const mu=Object.entries(sc).filter(e=>e[1]>=2),au=Object.entries(as).filter(e=>e[1]>=2);
@@ -386,7 +389,7 @@ if(m.form||subs.length||starters.length>=8){
 o+=t('▌ TAKTIK AK EFEKTIF\n','▌ TACTIQUE ET EFFECTIF\n');
 if(m.form)o+=t(`Fòmasyon: ${m.form}.\n`,`Système de jeu : ${m.form}.\n`);
 if(starters.length>=8)o+=t('Onz depa: ','Onze de départ : ')+starters.map(p=>`${p.name} (${p.pos})`).join(', ')+'.\n';
-if(subs.length)o+=t('Chanjman:\n','Changements :\n')+subs.map(x=>`• ${x.min}' · ${x.inn} ⬆️ ${x.out} ⬇️`).join('\n')+'\n';
+if(subs.length)o+=t('Chanjman:\n','Changements :\n')+subs.map(x=>`• ${gm(x)}' · ${x.inn} ⬆️ ${x.out} ⬇️`).join('\n')+'\n';
 o+='\n'}
 // ---- contexte
 o+=t('▌ KONTÈKS\n','▌ CONTEXTE\n');
@@ -419,11 +422,15 @@ function imp(i){const f=i.files[0];if(!f)return;const r=new FileReader();r.onloa
 
 function rd(id){const seen=new Set();return [...$(id).children].map(r=>{const i=r.querySelectorAll('input,select');const n=i[0].value.trim();const s=id==='plrs'&&D.squad.find(x=>nk(x.name)===nk(n));return{name:s?s.name:n,pos:i[1].value,r:+i[2].value||0,g:+i[3].value||0,a:+i[4].value||0,bn:r.dataset.bn?1:0}}).filter(p=>p.name&&!seen.has(nk(p.name))&&seen.add(nk(p.name)))}
 function loadSquad(){[...$('plrs').children].filter(r=>!r.querySelector('input').value).forEach(r=>r.remove());const have=new Set([...$('plrs').children].map(r=>nk(r.querySelector('input').value)));D.squad.forEach(s=>{if(!have.has(nk(s.name)))addP({name:s.name,pos:s.pos})})}
+function ratioCard(P){const L=P.filter(p=>p.g+p.a>0).sort((a,b)=>(b.g+b.a)-(a.g+a.a)||(a.mn||1e9)-(b.mn||1e9));if(!L.length)return'';
+const per=(m,n)=>m&&n?Math.round(m/n)+"'":'-';
+return `<div class="card"><h3>Rasyo ak kontribisyon</h3><div style="overflow-x:auto"><table><tr><th>Jwè</th><th>G+A</th><th>Min/Gòl</th><th>Min/G+A</th><th>G+A /90</th></tr>${L.map(p=>`<tr><td>${esc(p.name)}<br><small style="color:var(--mu)">${p.g} gòl, ${p.a} pas</small></td><td><b>${p.g+p.a}</b></td><td>${per(p.mn,p.g)}</td><td>${per(p.mn,p.g+p.a)}</td><td>${p.mn?((p.g+p.a)*90/p.mn).toFixed(2):'-'}</td></tr>`).join('')}</table></div><small style="color:var(--mu)">Min/Gòl: konbyen minit li pran pou l make yon gòl. Pi piti a pi bon.</small></div>`}
 function plHTML(){const own=plSide==='players',P=players(plSide).filter(p=>nk(p.name).includes(nk(plQ))).sort((a,b)=>(+b[plSort]||0)-(+a[plSort]||0)||b.n-a.n);
 const so=(v,l)=>`<option value="${v}"${plSort===v?' selected':''}>${l}</option>`;
 const f=own?`<div class="card"><h3>${sqEdit?'Modifye jwè':'Ajoute jwè nan efektif la'}</h3><div class="r3"><input id="qn" placeholder="Non" list="names"><select id="qp">${POS.map(x=>`<option>${x}</option>`).join('')}</select><input id="qu" type="number" placeholder="No"></div><label>Foto jwè a</label><div class="phr"><span id="qphp">${sqPhoto?`<img class="pph lg" src="${sqPhoto}" alt="">`:'<span class="pph lg e">📷</span>'}</span><input type="file" accept="image/*" onchange="setSqPhoto(this)"><button id="qphx" class="btn s sm" onclick="delSqPhoto()"${sqPhoto?'':' hidden'}>Retire</button></div><input id="qa" placeholder="Lòt plas li ka jwe (egz: MC, MDC)" style="margin-bottom:6px"><div class="r2"><input id="qt" placeholder="Nasyonalite"><input id="qo" type="number" placeholder="OVR (nivo jwè a)" title="OVR jwè a, pa gen rapò ak nòt match yo"></div><label style="display:flex;gap:8px;align-items:center"><input id="qi" type="checkbox" style="width:auto"> Blese 🩹</label><button class="btn" onclick="saveSq()">Sove jwè</button>${sqEdit?`<button class="btn s" onclick="sqEdit=null;sqPhoto='';render()">Anile</button><button class="btn d" onclick="delSq(${sqEdit})">Efase</button>`:''}</div>`:'';
-const rows=P.map(p=>`<tr><td>${own?pAv(p.name):''}${p.num?'<b>'+esc(p.num)+'</b> ':''}<a style="text-decoration:underline dotted;cursor:pointer" onclick="viewP('${encodeURIComponent(nk(p.name))}')">${esc(p.name)}</a>${p.inj?' 🩹':''}${p.nat?'<br><small style="color:var(--mu)">'+esc(p.nat)+'</small>':''}</td><td>${p.pos}${p.alt&&p.alt.length?'<br><small style="color:var(--mu)">'+esc(p.alt.join(' '))+'</small>':''}</td><td>${p.n}</td><td>${p.mn||'-'}</td><td>${p.g}</td><td>${p.a}</td><td>${p.avg?p.avg.toFixed(1):'-'}</td><td>${own?(p.ovr?'<b>'+esc(p.ovr)+'</b>':'-'):''}</td>${own?`<td>${p.sid?`<button class="btn s sm" onclick="editSq(${p.sid})">✎</button>`:''}</td>`:''}</tr>`).join('');
-return `<div class="card r2"><select onchange="plSide=this.value;render()"><option value="players"${own?' selected':''}>Ekip mwen</option><option value="op"${own?'':' selected'}>Advèsè</option></select><select onchange="plSort=this.value;render()">${so('n','Plis match')}${so('g','Plis gòl')}${so('a','Plis pas')}${so('avg','Pi bon nòt')}${so('ovr','Pi gwo OVR')}</select></div><div class="card"><input placeholder="Chèche jwè" value="${esc(plQ)}" onchange="plQ=this.value;render()"></div>`+f+(P.length?`<div class="card"><table><tr><th>Jwè</th><th>Pòs</th><th>Match</th><th>Min</th><th>Gòl</th><th>Pas</th><th>Nòt</th>${own?'<th>OVR</th><th></th>':'<th></th>'}</tr>${rows}</table><button class="btn s" onclick="csv()">Ekspòte CSV</button></div>`:'<div class="card emp">Pa gen jwè ankò.</div>')+profCard()+xiCard()}
+const row=p=>`<tr><td>${own?pAv(p.name):''}${p.num?'<b>'+esc(p.num)+'</b> ':''}<a style="text-decoration:underline dotted;cursor:pointer" onclick="viewP('${encodeURIComponent(nk(p.name))}')">${esc(p.name)}</a>${p.inj?' 🩹':''}${p.nat?'<br><small style="color:var(--mu)">'+esc(p.nat)+'</small>':''}</td><td>${p.pos}${p.alt&&p.alt.length?'<br><small style="color:var(--mu)">'+esc(p.alt.join(' '))+'</small>':''}</td><td>${p.n}</td><td>${p.mn||'-'}</td><td>${p.g}</td><td>${p.a}</td><td>${p.avg?p.avg.toFixed(1):'-'}</td><td>${own?(p.ovr?'<b>'+esc(p.ovr)+'</b>':'-'):''}</td>${own?`<td>${p.sid?`<button class="btn s sm" onclick="editSq(${p.sid})">✎</button>`:''}</td>`:''}</tr>`;
+const rows=own?[[3,'Atakan'],[2,'Milye'],[1,'Defans'],[0,'Gadyen']].map(([g,t])=>{const G=P.filter(p=>grp(p)===g);return G.length?`<tr><th colspan="9" style="text-align:left;color:var(--g);font-size:13px">${t} (${G.length})</th></tr>`+G.map(row).join(''):''}).join(''):P.map(row).join('');
+return `<div class="card r2"><select onchange="plSide=this.value;render()"><option value="players"${own?' selected':''}>Ekip mwen</option><option value="op"${own?'':' selected'}>Advèsè</option></select><select onchange="plSort=this.value;render()">${so('n','Plis match')}${so('g','Plis gòl')}${so('a','Plis pas')}${so('avg','Pi bon nòt')}${so('ovr','Pi gwo OVR')}</select></div><div class="card"><input placeholder="Chèche jwè" value="${esc(plQ)}" onchange="plQ=this.value;render()"></div>`+f+(P.length?`<div class="card"><table><tr><th>Jwè</th><th>Pòs</th><th>Match</th><th>Min</th><th>Gòl</th><th>Pas</th><th>Nòt</th>${own?'<th>OVR</th><th></th>':'<th></th>'}</tr>${rows}</table><button class="btn s" onclick="csv()">Ekspòte CSV</button></div>`:'<div class="card emp">Pa gen jwè ankò.</div>')+ratioCard(P)+profCard()+xiCard()}
 function saveSq(){const n=$('qn').value.trim();if(!n){alert('Mete non jwè a.');return}
 const o={name:n,pos:$('qp').value,num:$('qu').value,nat:$('qt').value.trim(),ovr:$('qo').value,inj:$('qi').checked,photo:sqPhoto,alt:$('qa').value.toUpperCase().split(/[\s,;\/]+/).filter(x=>POS.includes(x)&&x!==$('qp').value)};
 if(D.squad.find(x=>nk(x.name)===nk(n)&&x.id!==sqEdit)){alert('Jwè sa a deja nan efektif la.');return}
@@ -515,16 +522,16 @@ return rows.filter(r=>r.length)}
 const FP_LINES='<svg viewBox="0 0 68 95" preserveAspectRatio="none"><rect x="2" y="2" width="64" height="91"/><line x1="2" y1="47.5" x2="66" y2="47.5"/><circle cx="34" cy="47.5" r="8.5"/><circle class="d" cx="34" cy="47.5" r=".8"/><rect x="15" y="2" width="38" height="15"/><rect x="25" y="2" width="18" height="6"/><path d="M27 17a8 8 0 0 0 14 0"/><rect x="15" y="78" width="38" height="15"/><rect x="25" y="87" width="18" height="6"/><path d="M27 78a8 8 0 0 1 14 0"/></svg>';
 function pitch(L,cls,m){if(!L||!L.length)return'';const own=!cls,subs=own&&m&&m.subs||[],rows=pitchRows(L,own&&m?m.form:''),nr=rows.length,lastn=n=>{const w=String(n).trim().split(/\s+/);return w[w.length-1]};
 return `<div class="fp m ${cls}">${FP_LINES}${rows.map((r,ri)=>{const y=nr>1?14+ri*(74/(nr-1)):50;return r.map((p,ci)=>{const x=(ci+1)/(r.length+1)*100,out=subs.find(z=>nk(z.out)===nk(p.name)),star=own&&m&&m.motm&&nk(p.name)===nk(m.motm),bd=(star?'⭐':'')+(p.g?'⚽'+(p.g>1?p.g:''):'')+(p.a?'🅰️'+(p.a>1?p.a:''):'');
-return `<div class="fpl" style="left:${x}%;top:${y}%"><b>${own&&phOf(p.name)?`<img src="${phOf(p.name)}" alt=""><em>${esc(p.pos)}</em>`:esc(p.pos)}</b><span>${esc(lastn(p.name))}</span>${bd||out?`<i class="bd">${bd}${out?`⬇️${out.min}'`:''}</i>`:''}</div>`}).join('')}).join('')}</div>`}
+return `<div class="fpl" style="left:${x}%;top:${y}%"><b>${own&&phOf(p.name)?`<img src="${phOf(p.name)}" alt=""><em>${esc(p.pos)}</em>`:esc(p.pos)}</b><span>${esc(lastn(p.name))}</span>${bd||out?`<i class="bd">${bd}${out?`⬇️${gm(out)}'`:''}</i>`:''}</div>`}).join('')}).join('')}</div>`}
 function lineupBlock(m){const P=m.players||[],subs=m.subs||[],inn=k=>subs.find(s=>nk(s.inn)===k),
 st=P.filter(p=>!p.bn&&!inn(nk(p.name))),bc=P.filter(p=>p.bn||inn(nk(p.name))),op=(m.op||[]).filter(p=>!p.bn);
-const bench=bc.length?`<div class="bench"><h4>🪑 Ban sibstitisyon</h4>${bc.map(p=>{const s=inn(nk(p.name));return `<span class="bp">${pAv(p.name)}<i>${esc(p.pos)}</i>${esc(p.name)}${p.g?' ⚽'+p.g:''}${p.a?' 🅰️'+p.a:''}${s?` <i>⬆️${s.min}'</i>`:''}</span>`}).join('')}</div>`:'';
+const bench=bc.length?`<div class="bench"><h4>🪑 Ban sibstitisyon</h4>${bc.map(p=>{const s=inn(nk(p.name));return `<span class="bp">${pAv(p.name)}<i>${esc(p.pos)}</i>${esc(p.name)}${p.g?' ⚽'+p.g:''}${p.a?' 🅰️'+p.a:''}${s?` <i>⬆️${gm(s)}'</i>`:''}</span>`}).join('')}</div>`:'';
 const h=(n,f)=>`<div class="ph"><b>${esc(n)}</b>${f?`<span>${esc(f)}</span>`:''}</div>`;
 return h(D.team.name,m.form)+coachBar()+pitch(st,'',m)+bench+(op.length?h(m.opp,'')+pitch(op,'o',m):'')}
 function detail(m){if(openM!==m.id)return'';
 const sr=ST.filter(([,k])=>m.st[k]&&(m.st[k][0]!==''||m.st[k][1]!=='')).map(([l,k])=>`<div class="stg"><b>${m.st[k][0]||0}</b><span>${l}${bar(m.st[k][0],m.st[k][1])}</span><b>${m.st[k][1]||0}</b></div>`).join('');
-const gl=m.goals.length?`<p style="margin:8px 0 0">⚽ ${m.goals.map(g=>`${esc(g.who)} ${g.min}'${g.ast?' (pas: '+esc(g.ast)+')':''}${g.side==='b'?' ('+esc(m.opp)+')':''}`).join(' · ')}</p>`:'';
-const sb=(m.subs&&m.subs.length)?`<p style="margin:6px 0 0">🔁 ${m.subs.map(x=>`${x.min}' ${esc(x.inn)} ⬆️ ${esc(x.out)} ⬇️`).join(' · ')}</p>`:'';
+const gl=m.goals.length?`<p style="margin:8px 0 0">⚽ ${m.goals.map(g=>`${esc(g.who)} ${gm(g)}'${g.ast?' (pas: '+esc(g.ast)+')':''}${g.side==='b'?' ('+esc(m.opp)+')':''}`).join(' · ')}</p>`:'';
+const sb=(m.subs&&m.subs.length)?`<p style="margin:6px 0 0">🔁 ${m.subs.map(x=>`${gm(x)}' ${esc(x.inn)} ⬆️ ${esc(x.out)} ⬇️`).join(' · ')}</p>`:'';
 const hh=D.matches.filter(x=>nk(x.opp)===nk(m.opp)).sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
 let h2='';if(hh.length>1){const W=hh.filter(x=>res(x)==='W').length,N=hh.filter(x=>res(x)==='D').length,Lo=hh.filter(x=>res(x)==='L').length,gf=hh.reduce((t,x)=>t+x.ga,0),ga=hh.reduce((t,x)=>t+x.gb,0);
 h2=`<div style="margin-top:12px;padding:10px;border:1px solid var(--ln);border-radius:12px"><div class="m"><b>${oav(m.opp)}Fas a fas ak ${esc(m.opp)}</b></div><small style="color:var(--mu)">${hh.length} match · ${W} V · ${N} N · ${Lo} D · gòl ${gf}-${ga}</small><table class="tb2" style="margin-top:6px">${hh.map(x=>`<tr${x.id===m.id?' style="font-weight:700"':''}><td>${x.date}${x.comp?' · '+esc(x.comp):''}</td><td>${x.ga}-${x.gb}</td><td style="text-align:right"><span class="tag ${res(x)}">${res(x)==='W'?'V':res(x)==='L'?'D':'N'}</span></td></tr>`).join('')}</table></div>`}
@@ -643,7 +650,7 @@ return `<div class="card"><h3>Jwè an fòm (${S.length} dènye match)</h3><table
 function periodCard(M){const B=[[1,15],[16,30],[31,45],[46,60],[61,75],[76,200]],N=['1-15','16-30','31-45','46-60','61-75','76+'],R=B.map(()=>[0,0]);let any=0;
 M.forEach(m=>m.goals.forEach(g=>{if(!g.min)return;const i=B.findIndex(([a,b])=>g.min>=a&&g.min<=b);if(i>=0){R[i][g.side==='b'?1:0]++;any++}}));if(!any)return'';
 return `<div class="card"><h3>Gòl pa peryòd</h3><small style="color:var(--mu)">Ou (vèt) · Advèsè (ble)</small>${R.map((r,i)=>`<div class="stg"><b style="color:var(--g)">${r[0]}</b><span>${N[i]} min${bar(r[0],r[1])}</span><b style="color:var(--b)">${r[1]}</b></div>`).join('')}</div>`}
-function shareM(id){const m=D.matches.find(x=>x.id===id),st=m.st,sbt=(m.subs||[]).map(x=>`🔁 ${x.min}' ${x.inn} ⬆️ ${x.out} ⬇️`).join('\n'),gl=m.goals.map(g=>`⚽ ${g.who} ${g.min}'${g.ast?' (🅰️ '+g.ast+')':''}`).join('\n');
+function shareM(id){const m=D.matches.find(x=>x.id===id),st=m.st,sbt=(m.subs||[]).map(x=>`🔁 ${gm(x)}' ${x.inn} ⬆️ ${x.out} ⬇️`).join('\n'),gl=m.goals.map(g=>`⚽ ${g.who} ${gm(g)}'${g.ast?' (🅰️ '+g.ast+')':''}`).join('\n');
 const x=`🏟️ ${D.team.name} ${m.ga}-${m.gb} ${m.opp}\n${m.date}${m.comp?' · '+m.comp:''}\n${gl?'\n'+gl+'\n':''}${sbt?'\n'+sbt+'\n':''}${st.sh&&st.sh[0]!==''?`\n🎯 Tir: ${st.sh[0]}-${st.sh[1]}`:''}${st.pos&&st.pos[0]!==''?`\n⏱️ Posesyon: ${st.pos[0]}%-${st.pos[1]}%`:''}${m.motm?`\n⭐ ${m.motm}`:''}`;
 if(navigator.share)navigator.share({text:x}).catch(()=>{});else window.open('https://wa.me/?text='+encodeURIComponent(x),'_blank')}
 let sf='all',pinBuf='';
@@ -702,7 +709,8 @@ $('mform').innerHTML='<option value="">— Pa presize —</option>'+Object.keys(
 
 // ================= FIREBASE (sinkwonizasyon nyaj) =================
 // 1) Kreye yon pwojè sou https://console.firebase.google.com  2) Ajoute yon "Web app"  3) Kopye valè yo isit la:
-const APP_VERSION='1.8.0';
+// Vèsyon: 1.7.01, 1.7.02 ... 1.7.99, apre sa 1.8.00
+const APP_VERSION='1.7.01';
 const FB_CONFIG={apiKey:"AIzaSyAg2h7SVDOfQw2auz-0EWN_ez4Qfl8RTiw",authDomain:"wilgens-fc-dad7b.firebaseapp.com",projectId:"wilgens-fc-dad7b",storageBucket:"wilgens-fc-dad7b.firebasestorage.app",messagingSenderId:"879733723034",appId:"1:879733723034:web:a429a237460c0df8be3423"};
 const FBV='10.14.1',FB_OK=()=>/^https?:$/.test(location.protocol)&&!!FB_CONFIG.apiKey&&!/VOTRE|YOUR|XXX/i.test(FB_CONFIG.apiKey);
 let FB=null,cloud={user:null,msg:'',em:'',last:0,load:false},pushT=null,unsub=null,applying=false;
