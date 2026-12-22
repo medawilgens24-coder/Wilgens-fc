@@ -296,7 +296,7 @@ const hd=l=>`<tr><th class="rk">#</th><th>Jwè</th><th>${l}</th></tr>`,top=(k,l)
 const best=hd('Nòt')+(P.filter(p=>p.rn).sort((a,b)=>b.avg-a.avg).slice(0,3).map((p,i)=>`<tr><td class="rk">${i+1}</td><td>${esc(p.name)}</td><td>${p.avg.toFixed(1)}</td></tr>`).join('')||'<tr><td colspan=3 class="emp">Pa gen done</td></tr>');
 $('home').innerHTML=`${seasonBar()}<div class="card"><div class="kp">${kt(M.length,'Match','#3d5a47','#eef3ec',IC.ball)}${kt(w,'Viktwa','#0f7b3e','#e1f2e7',IC.cup)}${kt(d,'Nil','#6b6b6b','#eeeeee',IC.eq)}${kt(l,'Defèt','#b3261e','#f8e3e1',IC.x)}</div>
 <div class="kp g2">${kt(gf,'Gòl make','#1565c0','#e3eefb',IC.goal)}${kt(ga,'Gòl resevwa','#c8901a','#fbf1dc',IC.shield)}${kt((gf-ga>0?'+':'')+(gf-ga),'Diferans','#0a4d27','#e1f2e7',IC.diff)}${kt(M.length?(gf/M.length).toFixed(1):0,'Gòl pa match','#6a3fb5','#efe8fa',IC.bars)}</div></div>
-${bkCard()}${homeCash()}${nextCard()}${clubStats()}${moreStats()}${diffCard()}${formCard(M)}${recCard(M)}${hotCard(M)}${periodCard(M)}${chartCard(M)}${M.length?'':'<div class="card emp">Poko gen match. Ale nan “+ Match” pou kòmanse.</div>'}
+${seasonTable()}${bkCard()}${homeCash()}${nextCard()}${clubStats()}${moreStats()}${diffCard()}${formCard(M)}${recCard(M)}${hotCard(M)}${periodCard(M)}${chartCard(M)}${M.length?'':'<div class="card emp">Poko gen match. Ale nan “+ Match” pou kòmanse.</div>'}
 <div class="card"><h3>Plis match jwe</h3><table class="tb2">${top('n','Match')}</table></div>
 <div class="card"><h3>Meyè atakan</h3><table class="tb2">${top('g','Gòl')}</table></div>
 <div class="card"><h3>Meyè pasè</h3><table class="tb2">${top('a','Pas')}</table></div>
@@ -450,9 +450,9 @@ const SL=()=>Math.max(1,Math.floor(+D.team.seasonLen)||20);
 function curSeason(){const L=D.matches.length;return 'Sezon '+(Math.floor((Math.max(L,1)-1)/SL())+1)}
 const champNeed=()=>Math.floor(SL()*3/2)+1;
 function seasonPts(){const S=curSeason();return D.matches.filter(m=>sn(m)===S).reduce((s,m)=>s+(res(m)==='W'?3:res(m)==='D'?1:0),0)}
-function celebrate(S){document.getElementById('champ')?.remove();const d=document.createElement('div');d.id='champ';d.setAttribute('role','dialog');d.setAttribute('aria-label','Ou chanpyon');
+function celebrate(S){const P=D.matches.filter(m=>sn(m)===S).reduce((t,m)=>t+(res(m)==='W'?3:res(m)==='D'?1:0),0);document.getElementById('champ')?.remove();const d=document.createElement('div');d.id='champ';d.setAttribute('role','dialog');d.setAttribute('aria-label','Ou chanpyon');
 const C=['#c8901a','#ffd54a','#fff','#1565c0','#e53935','#35b36b'];let c='';for(let i=0;i<70;i++)c+=`<i style="left:${Math.random()*100}%;background:${C[i%C.length]};animation-delay:${(Math.random()*2.5).toFixed(2)}s;animation-duration:${(2.5+Math.random()*2).toFixed(2)}s"></i>`;
-d.innerHTML=c+`<div><b>🏆</b><h2>Ou chanpyon!</h2><p>${esc(D.team.name)}<br>${esc(S)}: ${seasonPts()} pwen sou ${SL()*3}</p><button class="btn">Kontinye</button></div>`;d.querySelector('button').onclick=()=>d.remove();document.body.appendChild(d)}
+d.innerHTML=c+`<div><b>🏆</b><h2>Ou chanpyon!</h2><p>${esc(D.team.name)}<br>${esc(S)}: ${P} pwen sou ${SL()*3}</p><button class="btn">Kontinye</button></div>`;d.querySelector('button').onclick=()=>d.remove();document.body.appendChild(d)}
 function checkTrophy(){if(!D.matches.length)return;const S=curSeason();if(D.awarded.includes(S)||seasonPts()<champNeed())return;D.awarded.push(S);D.trophies.push({id:nid(),name:D.team.trophyName||'Trofe sezon',season:S});save();celebrate(S)}
 function seasonCfg(){const S=curSeason();return `<div class="card"><h3>Sezon ak twofe</h3><label for="cfg_len">Match pa sezon</label><input id="cfg_len" type="number" min="1" value="${SL()}"><label for="cfg_name">Non twofe a</label><input id="cfg_name" placeholder="Egz: Ligue Des Grands" value="${esc(D.team.trophyName||'')}"><p style="margin:8px 0 0">${S}: <b>${seasonPts()}/${SL()*3}</b> pwen. Ou bezwen <b>${champNeed()}</b> pou chanpyon.${D.awarded.includes(S)?' 🏆 Ou chanpyon!':''}</p><button class="btn" onclick="saveSeasonCfg()">Sove</button><small style="color:var(--mu)">Viktwa = 3 pwen, nil = 1 pwen. Ou chanpyon lè w depase mwatye pwen yo. Si w chanje kantite match la, sezon ki pase yo ap reòganize.</small></div>`}
 function saveSeasonCfg(){const n=Math.floor(+$('cfg_len').value);if(!n||n<1){alert('Mete kantite match pa sezon an.');return}D.team.seasonLen=n;D.team.trophyName=$('cfg_name').value.trim();save();render()}
@@ -650,9 +650,14 @@ let sf='all',pinBuf='';
 let SM={};
 function smap(){const o={};[...D.matches].sort((a,b)=>a.date.localeCompare(b.date)||a.id-b.id).forEach((m,i)=>o[m.id]='Sezon '+(Math.floor(i/SL())+1));return o}
 const sn=m=>SM[m.id]||'Sezon 1';
+function champProg(){const S=curSeason(),p=seasonPts(),need=champNeed(),left=SL()-D.matches.filter(m=>sn(m)===S).length,won=D.awarded.includes(S);
+const msg=won?'🏆 Ou chanpyon!':p+left*3<need?'⚠️ Ou pa ka chanpyon ankò sezon sa a.':left?`Rete ${need-p} pwen pou w chanpyon.`:'Sezon an fini.';
+return `<div class="m" style="margin-top:10px"><span>Chanpyon</span><b>${p}/${need} pwen</b></div><div style="height:8px;background:var(--ln);border-radius:4px;overflow:hidden"><i style="display:block;height:100%;width:${won?100:Math.min(100,p*100/need)}%;background:var(--gold)"></i></div><small style="color:var(--mu)">${msg}</small>`}
+function seasonTable(){if(!D.matches.length)return'';const R={};D.matches.forEach(m=>{const o=R[sn(m)]||(R[sn(m)]={W:0,D:0,L:0,f:0,a:0});o[res(m)]++;o.f+=m.ga;o.a+=m.gb});
+return `<div class="card"><h3>Istwa sezon yo</h3><div style="overflow-x:auto"><table><tr><th>Sezon</th><th>V</th><th>N</th><th>D</th><th>Pwen</th><th>Gòl</th><th>🏆</th></tr>${Object.entries(R).sort((a,b)=>parseInt(b[0].slice(6))-parseInt(a[0].slice(6))).map(([S,o])=>`<tr><td>${S}</td><td>${o.W}</td><td>${o.D}</td><td>${o.L}</td><td><b>${o.W*3+o.D}</b></td><td>${o.f}-${o.a}</td><td>${D.awarded.includes(S)?`<button class="btn sm" aria-label="Rewè selebrasyon ${S}" onclick="celebrate('${S}')">🏆</button>`:'—'}</td></tr>`).join('')}</table></div><small style="color:var(--mu)">Peze 🏆 pou rewè selebrasyon an.</small></div>`}
 function seasonBar(){const L=D.matches.length;if(!L)return'';const cur=Math.floor((L-1)/SL())+1,n=L-(cur-1)*SL();
 const S=[...new Set(D.matches.map(sn))].sort((a,b)=>parseInt(a.slice(6))-parseInt(b.slice(6)));
-return `<div class="card"><div class="m"><span>Sezon ${cur} · <b>${n}/${SL()}</b> match</span>${S.length>1?`<select style="width:auto" onchange="sf=this.value;render()"><option value="all">Tout sezon yo</option>${S.map(s=>`<option${sf===s?' selected':''}>${esc(s)}</option>`).join('')}</select>`:''}</div><div style="height:6px;background:var(--ln);border-radius:3px;margin-top:8px;overflow:hidden"><i style="display:block;height:100%;width:${Math.min(100,n*100/SL())}%;background:var(--g)"></i></div></div>`}
+return `<div class="card"><div class="m"><span>Sezon ${cur} · <b>${n}/${SL()}</b> match</span>${S.length>1?`<select style="width:auto" onchange="sf=this.value;render()"><option value="all">Tout sezon yo</option>${S.map(s=>`<option${sf===s?' selected':''}>${esc(s)}</option>`).join('')}</select>`:''}</div><div style="height:6px;background:var(--ln);border-radius:3px;margin-top:8px;overflow:hidden"><i style="display:block;height:100%;width:${Math.min(100,n*100/SL())}%;background:var(--g)"></i></div>${champProg()}</div>`}
 const gp=()=>{try{return localStorage.getItem('fcm_pin')||''}catch(e){return''}};
 const PHok=()=>!!(window.crypto&&crypto.subtle&&window.TextEncoder);
 const hx=u=>[...new Uint8Array(u)].map(x=>x.toString(16).padStart(2,'0')).join('');
@@ -697,7 +702,7 @@ $('mform').innerHTML='<option value="">— Pa presize —</option>'+Object.keys(
 
 // ================= FIREBASE (sinkwonizasyon nyaj) =================
 // 1) Kreye yon pwojè sou https://console.firebase.google.com  2) Ajoute yon "Web app"  3) Kopye valè yo isit la:
-const APP_VERSION='1.7.1';
+const APP_VERSION='1.8.0';
 const FB_CONFIG={apiKey:"AIzaSyAg2h7SVDOfQw2auz-0EWN_ez4Qfl8RTiw",authDomain:"wilgens-fc-dad7b.firebaseapp.com",projectId:"wilgens-fc-dad7b",storageBucket:"wilgens-fc-dad7b.firebasestorage.app",messagingSenderId:"879733723034",appId:"1:879733723034:web:a429a237460c0df8be3423"};
 const FBV='10.14.1',FB_OK=()=>/^https?:$/.test(location.protocol)&&!!FB_CONFIG.apiKey&&!/VOTRE|YOUR|XXX/i.test(FB_CONFIG.apiKey);
 let FB=null,cloud={user:null,msg:'',em:'',last:0,load:false},pushT=null,unsub=null,applying=false;
