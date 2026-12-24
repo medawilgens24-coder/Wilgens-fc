@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "879733723034",
+    "firebase_url": "https://wilgens-fc-dad7b-default-rtdb.firebaseio.com",
+    "project_id": "wilgens-fc-dad7b",
+    "storage_bucket": "wilgens-fc-dad7b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:879733723034:android:a26f7f0059ec8c17be3423",
+        "android_client_info": {
+          "package_name": "com.wilgens.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDe_N7XzAFzspgn3lLsJ9Ryk29p9Mh_fBI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

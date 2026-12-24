@@ -821,15 +821,15 @@ $('mform').innerHTML='<option value="">— Pa presize —</option>'+Object.keys(
 // ================= FIREBASE (sinkwonizasyon nyaj) =================
 // 1) Kreye yon pwojè sou https://console.firebase.google.com  2) Ajoute yon "Web app"  3) Kopye valè yo isit la:
 // Vèsyon: 1.7.01, 1.7.02 ... 1.7.99, apre sa 1.8.00
-const APP_VERSION='1.7.06';
-const FB_CONFIG={apiKey:"AIzaSyAg2h7SVDOfQw2auz-0EWN_ez4Qfl8RTiw",authDomain:"wilgens-fc-dad7b.firebaseapp.com",projectId:"wilgens-fc-dad7b",storageBucket:"wilgens-fc-dad7b.firebasestorage.app",messagingSenderId:"879733723034",appId:"1:879733723034:web:a429a237460c0df8be3423"};
+const APP_VERSION='1.7.07';
+const FB_CONFIG={apiKey:"AIzaSyAg2h7SVDOfQw2auz-0EWN_ez4Qfl8RTiw",authDomain:"wilgens-fc-dad7b.firebaseapp.com",databaseURL:"https://wilgens-fc-dad7b-default-rtdb.firebaseio.com",projectId:"wilgens-fc-dad7b",storageBucket:"wilgens-fc-dad7b.firebasestorage.app",messagingSenderId:"879733723034",appId:"1:879733723034:web:a429a237460c0df8be3423"};
 const FBV='10.14.1',FB_OK=()=>/^https?:$/.test(location.protocol)&&!!FB_CONFIG.apiKey&&!/VOTRE|YOUR|XXX/i.test(FB_CONFIG.apiKey);
 let FB=null,cloud={user:null,msg:'',em:'',last:0,load:false},pushT=null,unsub=null,applying=false;
 const fbErr=e=>({'auth/invalid-credential':'Imèl oswa modpas pa kòrèk.','auth/wrong-password':'Modpas la pa kòrèk.','auth/user-not-found':'Pa gen kont ak imèl sa a.','auth/email-already-in-use':'Imèl sa a gen yon kont deja. Konekte.','auth/weak-password':'Modpas la twò fèb (8 karaktè min., lèt + chif).','auth/invalid-email':'Imèl la pa valid.','auth/popup-blocked':'Navigatè a bloke fenèt Google la.','auth/popup-closed-by-user':'Ou fèmen fenèt Google la.','auth/network-request-failed':'Pa gen rezo.','auth/too-many-requests':'Twòp tantativ. Eseye pita.','permission-denied':'Règ Firestore yo refize aksè (gade README, etap règ yo).','unavailable':'Sèvè a pa disponib kounye a.'}[e.code]||('Erè: '+(e.code||e.message)));
 async function fbInit(){if(!FB_OK())return;
 try{const b='https://www.gstatic.com/firebasejs/'+FBV+'/';const [a,au,fs]=await Promise.all([import(b+'firebase-app.js'),import(b+'firebase-auth.js'),import(b+'firebase-firestore.js')]);
 const app=a.initializeApp(FB_CONFIG);FB={au,fs,auth:au.getAuth(app),db:fs.getFirestore(app)};
-au.onAuthStateChanged(FB.auth,u=>{cloud.user=u;cloud.load=false;authReady=true;try{u?localStorage.setItem(AU_LS,'1'):localStorage.removeItem(AU_LS)}catch(e){}authMsg('');authShow();if(u)cloudStart();else{cloudStop();render()}})}catch(e){cloud.msg='Firebase pa chaje: '+(e.message||e);render();authMsg('Pa gen koneksyon ak sèvè a. Verifye entènèt ou epi eseye ankò.')}}
+au.onAuthStateChanged(FB.auth,u=>{cloud.user=u;cloud.load=false;authReady=true;try{u?localStorage.setItem(AU_LS,'1'):localStorage.removeItem(AU_LS)}catch(e){}authMsg('');authShow();pushRetry();if(u)cloudStart();else{cloudStop();render()}})}catch(e){cloud.msg='Firebase pa chaje: '+(e.message||e);render();authMsg('Pa gen koneksyon ak sèvè a. Verifye entènèt ou epi eseye ankò.')}}
 const ckey=()=>cloud.user.uid;
 const cref=()=>FB.fs.doc(FB.db,'users',ckey());
 function pack(){const d=JSON.stringify(Object.assign({},D,{team:Object.assign({},D.team,{logo:''}),cloudUid:undefined}));return{data:d,logo:(D.team&&D.team.logo)||'',updated:D.updated||Date.now(),v:1}}
@@ -868,7 +868,7 @@ if(u.emailVerified)return'<small style="color:var(--g)">✓ Imèl verifye</small
 return `<div style="margin:0 0 10px;padding:10px;border:1px solid var(--gold);border-radius:8px"><b>⚠️ Imèl ou poko verifye.</b><br><small style="color:var(--mu)">Louvri imèl ou (gade nan Spam tou) epi klike sou lyen verifikasyon an.</small>${cloud.vmsg?`<p style="margin:6px 0 0;font-size:13px;color:var(--mu)">${esc(cloud.vmsg)}</p>`:''}<div><button class="btn s" onclick="verSend()">Voye lyen an ankò</button><button class="btn" onclick="verCheck()">Mwen verifye li</button></div></div>`}
 async function verSend(){const u=cloud.user;if(!u)return;try{try{FB.auth.languageCode='fr'}catch(e){}await FB.au.sendEmailVerification(u);cloud.vmsg='Lyen voye sou '+u.email+'.'}catch(e){cloud.vmsg=fbErr(e)}render()}
 async function verCheck(){const u=cloud.user;if(!u)return;try{await u.reload();cloud.vmsg=u.emailVerified?'':'Imèl la poko verifye. Klike sou lyen an anvan.'}catch(e){cloud.vmsg=fbErr(e)}render()}
-function cloudCard(){const h=t=>`<div class="card"><h3>☁️ Sinkwonizasyon (Firebase)</h3>${t}<p style="margin:12px 0 0;font-size:12px;color:var(--mu)">Wilgens FC · Vèsyon ${APP_VERSION} <button class="btn s sm" style="margin-left:6px" onclick="checkUpdate(true)">Verifye mizajou</button></p></div>`;
+function cloudCard(){const h=t=>`<div class="card"><h3>☁️ Sinkwonizasyon (Firebase)</h3>${t}<p style="margin:12px 0 0;font-size:12px;color:var(--mu)">Wilgens FC · Vèsyon ${APP_VERSION} <button class="btn s sm" style="margin-left:6px" onclick="checkUpdate(true)">Verifye mizajou</button><button class="btn s sm" style="margin-left:6px" onclick="pushEnable(true)">🔔 Notifikasyon</button></p></div>`;
 if(!/^https?:$/.test(location.protocol))return `<p style="margin:0 0 12px;font-size:12px;color:var(--mu);text-align:center">Wilgens FC · Vèsyon ${APP_VERSION}</p>`;
 if(!FB_OK())return `<p style="margin:0 0 12px;font-size:12px;color:var(--mu);text-align:center">Wilgens FC · Vèsyon ${APP_VERSION}</p>`;
 const m=cloud.msg?`<p style="margin:8px 0 0;font-size:13px;color:${/^Sinkwonize|Mizajou/.test(cloud.msg)?'var(--g)':'var(--mu)'}">${esc(cloud.msg)}</p>`:'';
@@ -930,6 +930,30 @@ else if(manual)alert('Ou gen dènye vèsyon an ('+APP_VERSION+').')}catch(e){if(
 async function applyUpdate(){if(isNativeApp()){window.open(APK_URL,'_blank');return}try{if(window.caches){for(const k of await caches.keys())await caches.delete(k)}if(navigator.serviceWorker){for(const g of await navigator.serviceWorker.getRegistrations())await g.unregister()}}catch(e){}location.replace(location.pathname+'?v='+Date.now())}
 setTimeout(()=>checkUpdate(false),4000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate(false)});
+// ================= NOTIFIKASYON PUSH (APK Android sèlman) =================
+const pushPlugin=()=>{try{return (window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.PushNotifications)||null}catch(e){return null}};
+function pushDeviceId(){try{let d=localStorage.getItem('fcm_device');if(!d){d='d'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);localStorage.setItem('fcm_device',d)}return d}catch(e){return 'd'+Date.now().toString(36)}}
+async function pushSaveToken(token){if(!token)return;try{localStorage.setItem('fcm_push_token',token)}catch(e){}
+try{const key=String((cloud.user&&cloud.user.uid)||pushDeviceId()).replace(/[.#$\[\]\/]/g,'_');
+let auth='';if(cloud.user&&cloud.user.getIdToken){try{auth='?auth='+encodeURIComponent(await cloud.user.getIdToken())}catch(e){}}
+await fetch(FB_CONFIG.databaseURL+'/pushTokens/'+encodeURIComponent(key)+'.json'+auth,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:token,platform:'android',version:APP_VERSION,uid:(cloud.user&&cloud.user.uid)||null,updated:Date.now()})})}catch(e){}}
+function pushRetry(){try{const t=localStorage.getItem('fcm_push_token');if(t&&isNativeApp())pushSaveToken(t)}catch(e){}}
+let pushWired=false;
+async function pushEnable(manual){const P=pushPlugin();
+if(!isNativeApp()||!P){if(manual)alert('Notifikasyon push yo disponib nan aplikasyon APK a sèlman.');return}
+try{if(!pushWired){pushWired=true;
+P.addListener('registration',t=>pushSaveToken(t&&t.value));
+P.addListener('registrationError',e=>{if(manual)alert('Notifikasyon yo pa t ka aktive. Verifye entènèt ou epi eseye ankò.')});
+P.addListener('pushNotificationReceived',n=>{updAsked=false;lastChk=0;checkUpdate(false)});
+P.addListener('pushNotificationActionPerformed',a=>{const u=a&&a.notification&&a.notification.data&&a.notification.data.url;window.open(u||APK_URL,'_blank')})}
+let perm=await P.checkPermissions();
+if(perm.receive!=='granted')perm=await P.requestPermissions();
+try{localStorage.setItem('fcm_push_asked','1')}catch(e){}
+if(perm.receive==='granted'){await P.register();if(manual)alert('Notifikasyon yo aktive ✓\n\nW ap resevwa yon notifikasyon lè gen nouvo vèsyon Wilgens FC.')}
+else if(manual)alert('Ou pa bay pèmisyon notifikasyon an. Ou ka aktive l nan Paramètres telefòn nan → Aplikasyon → Wilgens FC → Notifikasyon.')}
+catch(e){if(manual)alert('Notifikasyon yo pa t ka aktive. Eseye ankò pita.')}}
+setTimeout(()=>{if(!isNativeApp()||!pushPlugin())return;let asked=false;try{asked=localStorage.getItem('fcm_push_asked')==='1'}catch(e){}
+if(!asked)pushEnable(false);else pushPlugin().checkPermissions().then(p=>{if(p.receive==='granted')pushEnable(false)}).catch(()=>{})},6000);
 (function(){const s=$('splash');if(!s)return;if(D.team.logo){$('spl').src=D.team.logo;$('spl').hidden=false;$('spb').style.display='none'}
 $('spn').textContent='Wilgens FC';const hide=()=>{s.classList.add('out');setTimeout(()=>s.remove(),600)};s.onclick=hide;
 setTimeout(hide,matchMedia('(prefers-reduced-motion: reduce)').matches?400:1900)})();
