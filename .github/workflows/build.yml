@@ -3,6 +3,8 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -48,6 +50,15 @@ jobs:
       - name: Sync Capacitor
         run: npx cap sync android
 
+      - name: Set app version
+        run: |
+          VER=$(grep -oE "APP_VERSION *= *'[^']*'" index.html | head -1 | cut -d"'" -f2)
+          [ -z "$VER" ] && VER="1.0.0"
+          echo "Version: $VER (build ${{ github.run_number }})"
+          echo "APP_VER=$VER" >> "$GITHUB_ENV"
+          sed -i -E "s/versionCode [0-9]+/versionCode ${{ github.run_number }}/; s/versionName \"[^\"]*\"/versionName \"$VER\"/" android/app/build.gradle
+          grep -n "versionCode\|versionName" android/app/build.gradle
+
       - name: Set app name to Wilgens FC
         run: |
           cat > android/app/src/main/res/values/strings.xml << 'EOF'
@@ -70,4 +81,11 @@ jobs:
         with:
           name: Wilgens-FC-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Publish APK release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk Wilgens-FC.apk
+          gh release create "v${APP_VER}-${{ github.run_number }}" Wilgens-FC.apk --title "Wilgens FC ${APP_VER}" --notes "APK Wilgens FC ${APP_VER}. Enstale l sou ansyen vèsyon an san w pa dezenstale aplikasyon an; done w yo rete."
 description: 
