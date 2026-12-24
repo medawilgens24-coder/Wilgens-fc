@@ -4,6 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>FC Mobile Manager</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0a4d27">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Wilgens FC">
+<link rel="apple-touch-icon" href="logo.png">
+<script>
+/* Enstale tankou vrè aplikasyon (PWA) sou entènèt sèlman; pa nan APK a. */
+if('serviceWorker' in navigator && location.protocol==='https:' && location.hostname!=='localhost'){
+  window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
+}
+</script>
 <style>
 :root{--g:#0f7b3e;--gd:#0a4d27;--b:#1565c0;--gold:#c8901a;--bg:#f3f6f1;--card:#fff;--tx:#14231a;--mu:#5b6b60;--ln:#dbe3d9}
 *{box-sizing:border-box}
@@ -808,7 +821,7 @@ $('mform').innerHTML='<option value="">— Pa presize —</option>'+Object.keys(
 // ================= FIREBASE (sinkwonizasyon nyaj) =================
 // 1) Kreye yon pwojè sou https://console.firebase.google.com  2) Ajoute yon "Web app"  3) Kopye valè yo isit la:
 // Vèsyon: 1.7.01, 1.7.02 ... 1.7.99, apre sa 1.8.00
-const APP_VERSION='1.7.05';
+const APP_VERSION='1.7.06';
 const FB_CONFIG={apiKey:"AIzaSyAg2h7SVDOfQw2auz-0EWN_ez4Qfl8RTiw",authDomain:"wilgens-fc-dad7b.firebaseapp.com",projectId:"wilgens-fc-dad7b",storageBucket:"wilgens-fc-dad7b.firebasestorage.app",messagingSenderId:"879733723034",appId:"1:879733723034:web:a429a237460c0df8be3423"};
 const FBV='10.14.1',FB_OK=()=>/^https?:$/.test(location.protocol)&&!!FB_CONFIG.apiKey&&!/VOTRE|YOUR|XXX/i.test(FB_CONFIG.apiKey);
 let FB=null,cloud={user:null,msg:'',em:'',last:0,load:false},pushT=null,unsub=null,applying=false;
