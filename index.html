@@ -808,7 +808,7 @@ $('mform').innerHTML='<option value="">— Pa presize —</option>'+Object.keys(
 // ================= FIREBASE (sinkwonizasyon nyaj) =================
 // 1) Kreye yon pwojè sou https://console.firebase.google.com  2) Ajoute yon "Web app"  3) Kopye valè yo isit la:
 // Vèsyon: 1.7.01, 1.7.02 ... 1.7.99, apre sa 1.8.00
-const APP_VERSION='1.7.04';
+const APP_VERSION='1.7.05';
 const FB_CONFIG={apiKey:"AIzaSyAg2h7SVDOfQw2auz-0EWN_ez4Qfl8RTiw",authDomain:"wilgens-fc-dad7b.firebaseapp.com",projectId:"wilgens-fc-dad7b",storageBucket:"wilgens-fc-dad7b.firebasestorage.app",messagingSenderId:"879733723034",appId:"1:879733723034:web:a429a237460c0df8be3423"};
 const FBV='10.14.1',FB_OK=()=>/^https?:$/.test(location.protocol)&&!!FB_CONFIG.apiKey&&!/VOTRE|YOUR|XXX/i.test(FB_CONFIG.apiKey);
 let FB=null,cloud={user:null,msg:'',em:'',last:0,load:false},pushT=null,unsub=null,applying=false;
@@ -908,12 +908,13 @@ try{try{FB.auth.languageCode='fr'}catch(e){}await FB.au.sendPasswordResetEmail(F
 authShow();
 lockInit();fbInit();
 let lastChk=0,updAsked=false;
+const UPD_URL='https://medawilgens24-coder.github.io/Wilgens-fc/',APK_URL='https://github.com/medawilgens24-coder/Wilgens-fc/releases/latest/download/Wilgens-FC.apk',isNativeApp=()=>location.hostname==='localhost'||location.protocol==='capacitor:';
 async function checkUpdate(manual){if(!/^https?:$/.test(location.protocol)){if(manual)alert('Verifikasyon mizajou mande aplikasyon an louvri atravè yon lyen entènèt (https).');return}
 if(!manual&&(updAsked||Date.now()-lastChk<60000))return;lastChk=Date.now();
-try{const r=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/const APP_VERSION='([^']+)'/);if(!m){if(manual)alert('Pa ka li vèsyon an liy.');return}
-if(m[1]!==APP_VERSION){updAsked=true;if(await ask('Nouvo vèsyon disponib\n\nVèsyon '+m[1]+' pare (ou gen '+APP_VERSION+'). Done ou yo pa chanje.',{ok:'Mizajou kounye a',cancel:'Pita'}))applyUpdate();else updAsked=false}
+try{const r=await fetch(UPD_URL+'?_='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/const APP_VERSION='([^']+)'/);if(!m){if(manual)alert('Pa ka li vèsyon an liy.');return}
+if(m[1]!==APP_VERSION){updAsked=true;if(await ask('Nouvo vèsyon disponib\n\nVèsyon '+m[1]+' pare (ou gen '+APP_VERSION+'). Done ou yo pa chanje.'+(isNativeApp()?'\n\nPeze Telechaje, epi enstale nouvo APK a sou ansyen an, san w pa dezenstale aplikasyon an.':''),{ok:isNativeApp()?'Telechaje mizajou':'Mizajou kounye a',cancel:'Pita'}))applyUpdate();else updAsked=false}
 else if(manual)alert('Ou gen dènye vèsyon an ('+APP_VERSION+').')}catch(e){if(manual)alert('Pa ka verifye mizajou. Verifye entènèt ou.')}}
-async function applyUpdate(){try{if(window.caches){for(const k of await caches.keys())await caches.delete(k)}if(navigator.serviceWorker){for(const g of await navigator.serviceWorker.getRegistrations())await g.unregister()}}catch(e){}location.replace(location.pathname+'?v='+Date.now())}
+async function applyUpdate(){if(isNativeApp()){window.open(APK_URL,'_blank');return}try{if(window.caches){for(const k of await caches.keys())await caches.delete(k)}if(navigator.serviceWorker){for(const g of await navigator.serviceWorker.getRegistrations())await g.unregister()}}catch(e){}location.replace(location.pathname+'?v='+Date.now())}
 setTimeout(()=>checkUpdate(false),4000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate(false)});
 (function(){const s=$('splash');if(!s)return;if(D.team.logo){$('spl').src=D.team.logo;$('spl').hidden=false;$('spb').style.display='none'}
