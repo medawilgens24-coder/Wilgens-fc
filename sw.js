@@ -1,7 +1,7 @@
 /* Wilgens FC - service worker: aplikasyon enstalab (PWA).
    Paj la toujou chèche sou rezo a anvan (pou nouvo vèsyon yo pase),
    epi kach la sèvi sèlman si rezo a pa reponn. Done/Firebase pa janm nan kach. */
-const CACHE='wilgens-fc-v1.7.08';
+const CACHE='wilgens-fc-v1.7.09';
 const SHELL=['./','./index.html','./manifest.json','./logo.png'];
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()));
