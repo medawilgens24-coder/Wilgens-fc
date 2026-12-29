@@ -163,8 +163,8 @@ jobs:
           FCM_SERVICE_ACCOUNT: ${{ secrets.FCM_SERVICE_ACCOUNT }}
         run: |
           if [ -z "$FCM_SERVICE_ACCOUNT" ]; then
-            echo "FCM_SERVICE_ACCOUNT pa defini: etap notifikasyon an sote."
-            exit 0
+            echo "::error::FCM_SERVICE_ACCOUNT pa defini nan repo Wilgens-fc: notifikasyon an PA voye."
+            exit 1
           fi
           pip install --quiet google-auth requests
           python3 - <<'PYEOF'
@@ -204,13 +204,16 @@ jobs:
               from google.oauth2 import service_account
               try:
                   info = json.loads(raw)
+                  if info.get("project_id") != PROJECT_ID:
+                      print(f"::error::Kle a se pou pwojè {info.get('project_id')}, pa {PROJECT_ID}: notifikasyon an PA voye.")
+                      return 1
                   creds = service_account.Credentials.from_service_account_info(
                       info, scopes=SCOPES
                   )
                   creds.refresh(Request())
               except Exception as exc:  # pa janm bloke build la pou notifikasyon
-                  print(f"Notifikasyon: kle sèvis la pa valid ({exc}); etap la sote.")
-                  return 0
+                  print(f"::error::Kle sèvis la pa valid ({exc}); notifikasyon an PA voye.")
+                  return 1
               headers = {"Authorization": f"Bearer {creds.token}"}
 
               try:
@@ -220,8 +223,8 @@ jobs:
                   resp.raise_for_status()
                   data = resp.json() or {}
               except Exception as exc:
-                  print(f"Notifikasyon: pa ka li pushTokens ({exc}); etap la sote.")
-                  return 0
+                  print(f"::error::Pa ka li pushTokens ({exc}); notifikasyon an PA voye.")
+                  return 1
 
               tokens = []
               if isinstance(data, dict):
@@ -232,8 +235,8 @@ jobs:
                           tokens.append(value)
               tokens = sorted(set(tokens))
               if not tokens:
-                  print("Notifikasyon: okenn aparèy anrejistre pou kounya.")
-                  return 0
+                  print("::error::Okenn aparèy anrejistre nan pushTokens: notifikasyon an PA voye bay pèsonn.")
+                  return 1
 
               title = "Nouvo vèsyon Wilgens FC disponib"
               body = (
@@ -249,7 +252,7 @@ jobs:
                           "token": token,
                           "notification": {"title": title, "body": body},
                           "data": {"url": APK_URL, "version": version},
-                          "android": {"priority": "high"},
+                          "android": {"priority": "high", "notification": {"channel_id": "updates"}},
                       }
                   }
                   try:
@@ -268,7 +271,7 @@ jobs:
                       failed += 1
                       print(f"Notifikasyon echwe: {exc}")
               print(f"Notifikasyon: {sent} voye, {failed} echwe, sou {len(tokens)} aparèy.")
-              return 0
+              return 0 if sent else 1
 
 
           if __name__ == "__main__":
