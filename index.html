@@ -145,6 +145,16 @@ body.dk #auth{--at:#E4E6EB;--as:#B0B3B8;--af:#8A8D91;--al:#3A3B3C;--ac:#242526;-
 .fpl b.w{border-color:#e8590c}.fpl b.w::after{content:"⚠";position:absolute;top:-9px;right:-9px;font-size:12px}
 .fpl span{color:#fff;font-size:11px;font-weight:700;text-shadow:0 1px 2px #000;margin-top:3px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fpl i{font-style:normal;font-size:10px;color:#ffe08a;font-weight:700;text-shadow:0 1px 2px #000}
+.rt{display:inline-block;min-width:26px;padding:1px 6px;border-radius:99px;font-size:11px;font-weight:800;line-height:1.5;color:#fff;border:1.5px solid #fff;box-shadow:0 2px 5px rgba(0,0,0,.4);text-decoration:none}
+.rt.hi{background:linear-gradient(135deg,#0a7a38,#19b45c)}.rt.md{background:linear-gradient(135deg,#c8901a,#e8b93e);color:#2a1e00}.rt.lo{background:linear-gradient(135deg,#b3261e,#e0524a)}
+.fpl .rt{position:relative;z-index:2;margin-bottom:-7px}
+.bench .bp .rt{min-width:0;font-size:10px;padding:0 5px}
+.awg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.awc{border:1px solid var(--ln);border-radius:14px;padding:10px;background:linear-gradient(160deg,color-mix(in srgb,var(--g) 10%,var(--card)),var(--card));display:flex;gap:8px;align-items:center}
+.awc .ic{font-size:24px;flex:none}.awc b{display:block;font-size:14px}.awc small{color:var(--mu);font-size:11px;display:block}
+.awc .vl{margin-left:auto;font-weight:800;color:var(--g);font-size:16px;white-space:nowrap}
+.palm{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.palm span{background:linear-gradient(135deg,#c8901a,#e8b93e);color:#2a1e00;font-weight:800;border-radius:99px;padding:4px 12px;font-size:14px}
+.palm span.st{background:var(--ln);color:var(--tx)}
 #auth .au-sp,.au-sp{display:inline-block;width:16px;height:16px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:auSp .7s linear infinite;vertical-align:-3px;margin-right:8px}
 @keyframes auSp{to{transform:rotate(360deg)}}
 #lob{position:absolute;right:56px;top:calc(12px + env(safe-area-inset-top));background:rgba(255,255,255,.15);border:0;color:#fff;border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center;padding:0}#lob[hidden]{display:none}#lob svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -210,6 +220,41 @@ body.dk .qa button{background:linear-gradient(150deg,rgba(255,255,255,.06),trans
 .fbar{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .fbar .full{grid-column:1/-1}
 @media(max-width:400px){.kp{gap:7px}.kt b{font-size:22px}.kt span{font-size:9.5px}main{padding-left:10px;padding-right:10px}.card{padding:13px}}
+
+/* Modèl inik Wilgens FC — pi reyèl, pi pwofesyonèl (vizyèl sèlman) */
+body{background:linear-gradient(180deg,#e7f0e4 0,var(--bg) 220px)}
+body.dk{background:linear-gradient(180deg,#12241a 0,var(--bg) 220px)}
+header{background:linear-gradient(120deg,#062e18,#0a4d27 45%,#0f7b3e);box-shadow:0 4px 18px rgba(6,46,24,.35)}
+header h1{font-size:24px;text-shadow:0 2px 6px rgba(0,0,0,.35)}
+.logo{border:2px solid #f3c64a;box-shadow:0 3px 10px rgba(0,0,0,.4)}
+.sec.on{animation:secIn .28s ease}@keyframes secIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card{border-radius:16px;padding:14px;box-shadow:0 3px 14px rgba(10,77,39,.08);border-color:color-mix(in srgb,var(--g) 14%,var(--ln))}
+.card h3{font-size:16px;border-bottom:0;position:relative;padding:0 0 8px 12px}
+.card h3::before{content:"";position:absolute;left:0;top:1px;bottom:8px;width:4px;border-radius:4px;background:linear-gradient(180deg,#f3c64a,var(--g))}
+input,select,textarea{border-radius:11px;padding:10px 11px;background:var(--card);color:var(--tx)}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--g);box-shadow:0 0 0 3px rgba(15,123,62,.18)}
+label{font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.btn{border-radius:99px;padding:11px 18px;background:linear-gradient(135deg,#19b45c,#0a4d27);box-shadow:0 4px 12px rgba(10,77,39,.28);font-weight:700}
+.btn:active{transform:scale(.98)}.btn.s{background:color-mix(in srgb,var(--g) 12%,var(--card));color:var(--gd);box-shadow:none}
+body.dk .btn.s{color:#bfe6cd}.btn.d{background:linear-gradient(135deg,#e0524a,#b3261e)}
+.btn.sm{padding:6px 12px}
+nav{background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(10px);box-shadow:0 -4px 18px rgba(10,77,39,.12)}
+nav button.on svg{background:linear-gradient(135deg,#19b45c,#0a4d27);stroke:#fff;box-shadow:0 4px 10px rgba(10,77,39,.3)}
+table th{background:linear-gradient(135deg,#0a4d27,#0f7b3e);color:#fff}
+table th:first-child{border-radius:10px 0 0 0}table th:last-child{border-radius:0 10px 0 0}
+.tw{overflow-x:auto}
+.fp{border-radius:16px;border:3px solid #0a4d27;box-shadow:inset 0 0 60px rgba(0,0,0,.35),0 8px 22px rgba(6,46,24,.3);
+background:repeating-linear-gradient(0deg,#219653 0 8.33%,#1a7f45 8.33% 16.66%),radial-gradient(ellipse at 50% 40%,rgba(255,255,255,.16),transparent 60%)}
+.fp svg *{stroke:rgba(255,255,255,.8);stroke-width:2}
+.fpl b{width:42px;height:42px;border-width:2.5px;box-shadow:0 5px 12px rgba(0,0,0,.45)}
+.fpl span{font-size:11.5px;background:rgba(6,46,24,.55);padding:0 6px;border-radius:99px}
+.bench{border-radius:14px;background:color-mix(in srgb,var(--g) 6%,var(--card))}
+.bench .bp{background:var(--card);border:1px solid var(--ln);box-shadow:0 2px 6px rgba(10,77,39,.1)}
+.coach{border-radius:14px}
+.tag{box-shadow:0 2px 6px rgba(0,0,0,.2)}
+#sh>div{border-radius:20px 20px 0 0;box-shadow:0 -10px 34px rgba(0,0,0,.3)}
+#atxt{background:color-mix(in srgb,var(--g) 5%,var(--card));border:1px solid var(--ln);border-radius:14px;padding:14px}
+.emp{padding:20px 14px}
 </style>
 </head>
 <body>
@@ -306,11 +351,26 @@ const nk=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowe
 let plSide='players',plSort='n',sqEdit=null,sqPhoto='',plSeason='all',archK=null;
 
 // nav
+let curTab='home',navHist=[],backNav=false;
 $('nav').onclick=e=>{const B=e.target.closest('button');const t=B&&B.dataset.t;if(!t)return;
+if(!backNav&&t!==curTab)navHist.push(curTab);curTab=t;
 document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b===B));
 document.querySelectorAll('.sec').forEach(s=>s.classList.toggle('on',s.id===t));
 if(t==='art'){fillSel();showArt()}render()};
 function go(t){document.querySelector(`nav [data-t=${t}]`).click()}
+let exitArm=0;
+function onBack(){const cf=document.getElementById('cf');if(cf){const b=cf.querySelector('button[data-v="0"]')||cf.querySelector('button');if(b)b.click();else cf.remove();return}
+const sh=document.getElementById('sh');if(sh){sh.remove();return}
+const ts=document.querySelector('.ts');if(ts){ts.remove();return}
+if(typeof viewK!=='undefined'&&viewK){viewK=null;render();return}
+if(typeof openM!=='undefined'&&openM){openM=null;render();return}
+if(archK){archK=null;render();return}
+if(sqEdit){sqEdit=null;sqPhoto='';render();return}
+if(navHist.length){backNav=true;go(navHist.pop());backNav=false;return}
+if(curTab!=='home'){backNav=true;go('home');backNav=false;return}
+const now=Date.now();if(now-exitArm<2500){try{window.Capacitor.Plugins.App.exitApp()}catch(e){}return}
+exitArm=now;toast('Peze ankò pou w soti')}
+try{const A=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;if(A&&A.addListener)A.addListener('backButton',onBack)}catch(e){}
 
 // form
 $('stats').innerHTML=ST.map(([l,k])=>`<div class="stg"><input type="number" id="s_${k}_a"><span>${l}</span><input type="number" id="s_${k}_b"></div>`).join('');
@@ -376,6 +436,34 @@ function statsBySeason(name,side='players'){const k=nk(name),R={};[...D.matches]
 return Object.values(R).sort((a,b)=>parseInt(a.season.slice(6))-parseInt(b.season.slice(6))).map(o=>({...o,avg:o.rn?o.rs/o.rn:0}))}
 function totalStats(seasons){const t=seasons.reduce((s,o)=>({n:s.n+o.n,mn:s.mn+o.mn,g:s.g+o.g,a:s.a+o.a,rs:s.rs+(o.rs||0),rn:s.rn+(o.rn||0),motm:s.motm+(o.motm||0)}),{n:0,mn:0,g:0,a:0,rs:0,rn:0,motm:0});t.avg=t.rn?t.rs/t.rn:0;return t}
 function palmaresFor(name,seasons){const played=new Set(seasons.filter(o=>o.n>0).map(o=>o.season));return (D.trophies||[]).filter(t=>played.has(String(t.season||'').trim())).map(t=>({name:t.name,season:t.season}))}
+const rtCls=v=>{const x=+v||0,n=x>0&&x<=10?x*12.5:x;return n>=120?'hi':n>=95?'md':'lo'};
+const rtBadge=(v,dec)=>v?`<u class="rt ${rtCls(v)}" title="Nòt">${dec?(+v).toFixed(1):Math.round(v)}</u>`:'';
+function seasonPlayers(season){const P={};D.matches.forEach(m=>{if(sn(m)!==season)return;(m.players||[]).forEach(p=>{if(p.bn&&!minOf(m,p.name))return;const k=nk(p.name),o=P[k]||(P[k]={name:p.name,pos:p.pos,n:0,mn:0,g:0,a:0,rs:0,rn:0,motm:0});o.n++;o.mn+=minOf(m,p.name);o.g+=p.g;o.a+=p.a;o.pos=p.pos;if(p.r){o.rs+=p.r;o.rn++}});if(m.motm){const k=nk(m.motm),o=P[k]||(P[k]={name:m.motm,pos:'MC',n:0,mn:0,g:0,a:0,rs:0,rn:0,motm:0});o.motm++}});
+return Object.values(P).map(o=>{const q=D.squad.find(x=>nk(x.name)===nk(o.name)),ar=(D.archive||[]).find(x=>nk(x.name)===nk(o.name));return{...o,avg:o.rn?o.rs/o.rn:0,alt:q?q.alt||[]:(ar?ar.alt||[]:[]),photo:q?q.photo||'':(ar?ar.photo||'':''),ovr:q?q.ovr||'':(ar?ar.ovr||'':'')}})}
+function bestXI(season,form){const P=seasonPlayers(season),nm=D.matches.filter(m=>sn(m)===season).length,minR=Math.max(1,Math.min(3,Math.ceil(nm/4)));
+const pool=P.filter(p=>p.rn>=minR).sort((a,b)=>b.avg-a.avg||b.rn-a.rn||b.g+b.a-(a.g+a.a));
+const slots=(FM[form]||FM['4-3-3']).flat(),used=new Set(),xi=slots.map(pos=>({pos,p:null}));
+const pick=(test)=>{for(const sl of xi){if(sl.p)continue;const c=pool.find(p=>!used.has(nk(p.name))&&test(p,sl.pos));if(c){sl.p=c;used.add(nk(c.name))}}};
+pick((p,pos)=>okPos(p,pos));pick((p,pos)=>grp(p)===grp({pos}));pick(()=>true);
+return{xi,minR,pool}}
+let awSeason='';
+function awardsCard(){if(plSide!=='players')return'';const seasons=seasonNames();if(!seasons.length)return'';
+if(!seasons.includes(awSeason))awSeason=plSeason!=='all'&&seasons.includes(plSeason)?plSeason:seasons[seasons.length-1];
+const season=awSeason,P=seasonPlayers(season),form=FM[D.team.formation]?D.team.formation:(D.lineup&&FM[D.lineup.f]?D.lineup.f:'4-3-3');
+const {xi,minR}=bestXI(season,form),lastn=n=>{const w=String(n).trim().split(/\s+/);return w[w.length-1]};
+let k=0;const rows=FM[form],nr=rows.length;
+const pit=`<div class="fp">${FP_LINES}${rows.map((r,ri)=>{const y=14+ri*(74/(nr-1));return r.map((_,ci)=>{const sl=xi[k++],q=sl.p,x=(ci+1)/(r.length+1)*100;return `<div class="fpl" style="left:${x}%;top:${y}%">${q?rtBadge(q.avg,1):''}<b class="${q?'':'e'}">${q&&q.photo?`<img src="${esc(q.photo)}" alt=""><em>${sl.pos}</em>`:sl.pos}</b><span>${q?esc(lastn(q.name)):''}</span>${q?`<i>${q.n} match · ${q.g}⚽ ${q.a}🅰️</i>`:''}</div>`}).join('')}).join('')}</div>`;
+const top=(f,flt)=>P.filter(flt||(p=>f(p)>0)).sort((a,b)=>f(b)-f(a)||b.avg-a.avg||b.n-a.n)[0];
+const rated=p=>p.rn>=minR&&p.avg>0,byGrp=g=>p=>rated(p)&&grp(p)===g;
+const aw=[['👟','Meyè bitè',top(p=>p.g),p=>p.g+' gòl'],['🎯','Meyè pasè',top(p=>p.a),p=>p.a+' pas'],
+['⭐','Pi bon nòt mwayèn',top(p=>p.avg,rated),p=>p.avg.toFixed(1)],['🌟','Plis jwè match la',top(p=>p.motm),p=>p.motm+' fwa'],
+['🧤','Meyè gadyen',top(p=>p.avg,byGrp(0)),p=>p.avg.toFixed(1)],['🛡️','Meyè defansè',top(p=>p.avg,byGrp(1)),p=>p.avg.toFixed(1)],
+['🎩','Meyè milye',top(p=>p.avg,byGrp(2)),p=>p.avg.toFixed(1)],['🔥','Meyè atakan',top(p=>p.avg,byGrp(3)),p=>p.avg.toFixed(1)],
+['🏃','Plis match jwe',top(p=>p.n),p=>p.n+' match'],['⏱️','Plis minit jwe',top(p=>p.mn),p=>p.mn+" min"]];
+return `<div class="card"><h3>🏅 Meyè 11 &amp; prim sezon an</h3><label>Chwazi sezon an</label>
+<select onchange="awSeason=this.value;render()">${seasons.map(x=>`<option value="${esc(x)}"${x===season?' selected':''}>${esc(x)}</option>`).join('')}</select>
+<small style="color:var(--mu);display:block;margin-top:6px">Meyè 11 ${esc(season)} a chwazi daprè nòt mwayèn jwè yo, nan fòmasyon ${esc(form)} a, chak jwè nan plas li. Fòk yon jwè gen omwen ${minR} match ak nòt nan sezon an pou l ka ladan l.</small>
+${pit}<div class="awg">${aw.filter(a=>a[2]).map(([ic,l,p,v])=>`<div class="awc"><span class="ic">${ic}</span><span>${p.photo?`<img class="pph" src="${esc(p.photo)}" alt="">`:''}<b>${esc(p.name)}</b><small>${l} · ${esc(season)}</small></span><span class="vl">${v(p)}</span></div>`).join('')||'<div class="emp">Pa gen done pou sezon sa a ankò.</div>'}</div></div>`}
 function archivePlayer(name,tx){tx=tx||{};ens();const q=D.squad.find(x=>nk(x.name)===nk(name)),seasons=statsBySeason(name),total=totalStats(seasons),old=D.archive.find(x=>nk(x.name)===nk(name));
 const entry={id:old?old.id:nid(),name:q?q.name:name,pos:(q&&q.pos)||tx.pos||'',num:q?q.num||'':'',nat:(q&&q.nat)||tx.nat||'',ovr:(q&&q.ovr)||tx.ovr||'',alt:q?q.alt||[]:[],photo:q?q.photo||'':'',soldDate:tx.date||TD(),price:+tx.coins||0,seasons,total,trophies:palmaresFor(name,seasons),motm:total.motm,archivedAt:Date.now()};
 D.archive=D.archive.filter(x=>nk(x.name)!==nk(name));D.archive.push(entry);D.archiveGone=D.archiveGone.filter(n=>nk(n)!==nk(name));return entry}
@@ -385,7 +473,7 @@ return `<div class="tw"><table><tr><th>Sezon</th><th>Match</th><th>Min</th><th>G
 function archiveCard(){if(plSide!=='players')return'';const L=(D.archive||[]).filter(x=>nk(x.name).includes(nk(plQ))).slice().sort((a,b)=>String(b.soldDate||'').localeCompare(String(a.soldDate||''))||a.name.localeCompare(b.name));
 if(!L.length)return `<div class="card"><h3>📦 Ansyen jwè (achiv)</h3><div class="emp">Pa gen ansyen jwè nan achiv la ankò.<br>Lè w vann yon jwè epi w retire l nan efektif la, statistik li ak palmarès li ap sove isit la.</div></div>`;
 return `<div class="card"><h3>📦 Ansyen jwè (achiv) (${L.length})</h3><small style="color:var(--mu);display:block;margin-bottom:6px">Jwè ou vann yo: statistik ak palmarès yo rete sove isit la, menm si yo pa nan efektif la ankò.</small>${L.map(x=>{const t=x.total||{},open=archK===x.id;
-return `<div style="padding:8px 0;border-bottom:1px solid var(--ln)"><div class="m"><span>${x.photo?`<img class="pph" src="${esc(x.photo)}" alt="">`:'📦 '}<b>${esc(x.name)}</b>${x.pos?' · '+esc(x.pos):''}${x.ovr?' · OVR '+esc(x.ovr):''}${x.nat?'<br><small style="color:var(--mu)">'+esc(x.nat)+'</small>':''}<br><small style="color:var(--mu)">Vann${x.soldDate?' le '+esc(x.soldDate):''}${x.price?' · '+Number(x.price).toLocaleString()+' koin':''}</small><br><small>${t.n||0} match · ${t.mn||0} min · ${t.g||0} gòl · ${t.a||0} pas${t.avg?' · nòt '+t.avg.toFixed(1):''} · ⭐ ${x.motm||t.motm||0} · 🏆 ${(x.trophies||[]).length}</small></span><button class="btn s sm" style="margin:0" onclick="archK=archK===${x.id}?null:${x.id};render()">${open?'Kache':'Gade'}</button></div>${open?`<div style="margin-top:8px">${seasonStatsTable(x.seasons||[],t,plSeason)}<p style="margin:8px 0 0"><b>🏆 Palmarès:</b> ${(x.trophies||[]).length?x.trophies.map(tr=>esc(tr.name)+(tr.season?' ('+esc(tr.season)+')':'')).join(' · '):'Pa gen twofe anrejistre pandan sezon li te jwe yo.'}<br><b>⭐ Jwè match la:</b> ${x.motm||t.motm||0} fwa</p><button class="btn d sm" onclick="delArchive(${x.id})">Efase nan achiv la</button></div>`:''}</div>`}).join('')}</div>`}
+return `<div style="padding:8px 0;border-bottom:1px solid var(--ln)"><div class="m"><span>${x.photo?`<img class="pph" src="${esc(x.photo)}" alt="">`:'📦 '}<b>${esc(x.name)}</b>${x.pos?' · '+esc(x.pos):''}${x.ovr?' · OVR '+esc(x.ovr):''}${x.nat?'<br><small style="color:var(--mu)">'+esc(x.nat)+'</small>':''}<br><small style="color:var(--mu)">Vann${x.soldDate?' le '+esc(x.soldDate):''}${x.price?' · '+Number(x.price).toLocaleString()+' koin':''}</small><br><small>${t.n||0} match · ${t.mn||0} min · ${t.g||0} gòl · ${t.a||0} pas${t.avg?' · nòt '+t.avg.toFixed(1):''} · ⭐ ${x.motm||t.motm||0} · 🏆 ${(x.trophies||[]).length}</small></span><button class="btn s sm" style="margin:0" onclick="archK=archK===${x.id}?null:${x.id};render()">${open?'Kache':'Gade'}</button></div>${open?`<div style="margin-top:8px">${seasonStatsTable(x.seasons||[],t,plSeason)}<div class="palm"><span>🏆 ${(x.trophies||[]).length} twofe</span><span class="st">⭐ ${x.motm||t.motm||0} fwa jwè match la</span></div><p style="margin:0"><b>🏆 Palmarès:</b> ${(x.trophies||[]).length?x.trophies.map(tr=>esc(tr.name)+(tr.season?' ('+esc(tr.season)+')':'')).join(' · '):'Pa gen twofe anrejistre pandan sezon li te jwe yo.'}</p><button class="btn d sm" onclick="delArchive(${x.id})">Efase nan achiv la</button></div>`:''}</div>`}).join('')}</div>`}
 async function delArchive(id){const x=(D.archive||[]).find(q=>q.id===id);if(!x)return;if(!(await ask('Efase '+x.name+' nan achiv la?\n\nStatistik ak palmarès ki sove pou li a ap disparèt.',{ok:'Efase',danger:true})))return;D.archive=D.archive.filter(q=>q.id!==id);ens();if(!D.archiveGone.some(n=>nk(n)===nk(x.name)))D.archiveGone.push(x.name);archK=null;save();render()}
 function render(){ens();SM=smap();ensureArchive();checkTrophy();names();
 $('sub').textContent=`${D.team.name} · ${D.team.user} · ${D.team.league}`+(D.team.coach?` · Antrenè: ${D.team.coach}${D.team.coachNat?' ('+D.team.coachNat+')':''}`:'')+' · v'+APP_VERSION;$('lob').hidden=!cloud.user;$('hn').textContent=D.team.name;$('hl').hidden=!D.team.logo;if(D.team.logo)$('hl').src=D.team.logo;
@@ -524,9 +612,9 @@ return `<div class="card"><h3>Rasyo ak kontribisyon</h3><div style="overflow-x:a
 function plHTML(){const seasons=seasonNames();if(plSeason!=='all'&&!seasons.includes(plSeason))plSeason='all';const own=plSide==='players',P=players(plSide,plSeason).filter(p=>nk(p.name).includes(nk(plQ))&&(plPos==='all'||(plPos==='inj'?p.inj:grp(p)===+plPos))).sort((a,b)=>(+b[plSort]||0)-(+a[plSort]||0)||b.n-a.n);
 const so=(v,l)=>`<option value="${v}"${plSort===v?' selected':''}>${l}</option>`;
 const f=own?`<div class="card"><h3>${sqEdit?'Modifye jwè':'Ajoute jwè nan efektif la'}</h3><div class="r3"><input id="qn" placeholder="Non" list="names"><select id="qp">${POS.map(x=>`<option>${x}</option>`).join('')}</select><input id="qu" type="number" placeholder="No"></div><label>Foto jwè a</label><div class="phr"><span id="qphp">${sqPhoto?`<img class="pph lg" src="${esc(sqPhoto)}" alt="">`:'<span class="pph lg e">📷</span>'}</span><input type="file" accept="image/*" onchange="setSqPhoto(this)"><button id="qphx" class="btn s sm" onclick="delSqPhoto()"${sqPhoto?'':' hidden'}>Retire</button></div><input id="qa" placeholder="Lòt plas li ka jwe (egz: MC, MDC)" style="margin-bottom:6px"><div class="r2"><input id="qt" placeholder="Nasyonalite"><input id="qo" type="number" placeholder="OVR (nivo jwè a)" title="OVR jwè a, pa gen rapò ak nòt match yo"></div><label style="display:flex;gap:8px;align-items:center"><input id="qi" type="checkbox" style="width:auto"> Blese 🩹</label><button class="btn" onclick="saveSq()">Sove jwè</button>${sqEdit?`<button class="btn s" onclick="sqEdit=null;sqPhoto='';render()">Anile</button><button class="btn d" onclick="delSq(${sqEdit})">Efase</button>`:''}</div>`:'';
-const row=p=>`<tr><td>${own?pAv(p.name):''}${p.num?'<b>'+esc(p.num)+'</b> ':''}<a style="text-decoration:underline dotted;cursor:pointer" onclick="viewP('${encodeURIComponent(nk(p.name)).replace(/'/g,'%27')}')">${esc(p.name)}</a>${p.inj?' 🩹':''}${p.nat?'<br><small style="color:var(--mu)">'+esc(p.nat)+'</small>':''}</td><td>${p.pos}${p.alt&&p.alt.length?'<br><small style="color:var(--mu)">'+esc(p.alt.join(' '))+'</small>':''}</td><td>${p.n}</td><td>${p.mn||'-'}</td><td>${p.g}</td><td>${p.a}</td><td>${p.avg?p.avg.toFixed(1):'-'}</td><td>${own?(p.ovr?'<b>'+esc(p.ovr)+'</b>':'-'):''}</td>${own?`<td>${p.sid?`<button class="btn s sm" onclick="editSq(${p.sid})">✎</button>`:''}</td>`:''}</tr>`;
+const row=p=>`<tr><td>${own?pAv(p.name):''}${p.num?'<b>'+esc(p.num)+'</b> ':''}<a style="text-decoration:underline dotted;cursor:pointer" onclick="viewP('${encodeURIComponent(nk(p.name)).replace(/'/g,'%27')}')">${esc(p.name)}</a>${p.inj?' 🩹':''}${p.nat?'<br><small style="color:var(--mu)">'+esc(p.nat)+'</small>':''}</td><td>${p.pos}${p.alt&&p.alt.length?'<br><small style="color:var(--mu)">'+esc(p.alt.join(' '))+'</small>':''}</td><td>${p.n}</td><td>${p.mn||'-'}</td><td>${p.g}</td><td>${p.a}</td><td>${p.avg?rtBadge(p.avg,1):'-'}</td><td>${own?(p.ovr?'<b>'+esc(p.ovr)+'</b>':'-'):''}</td>${own?`<td>${p.sid?`<button class="btn s sm" onclick="editSq(${p.sid})">✎</button>`:''}</td>`:''}</tr>`;
 const rows=own?[[3,'Atakan'],[2,'Milye'],[1,'Defans'],[0,'Gadyen']].map(([g,t])=>{const G=P.filter(p=>grp(p)===g);return G.length?`<tr><th colspan="9" style="text-align:left;color:var(--g);font-size:13px">${t} (${G.length})</th></tr>`+G.map(row).join(''):''}).join(''):P.map(row).join('');
-return `<div class="card"><h3>📊 Statistik jwè yo</h3><label>Chwazi peryòd la</label><select onchange="plSeason=this.value;render()"><option value="all"${plSeason==='all'?' selected':''}>Tout sezon yo (total)</option>${seasons.map(s=>`<option value="${esc(s)}"${plSeason===s?' selected':''}>${esc(s)} sèlman</option>`).join('')}</select><small style="color:var(--mu);display:block;margin-top:6px">${plSeason==='all'?'Tablo a montre total chak jwè sou tout sezon yo.':'Tablo a montre sèlman '+esc(plSeason)+'.'} Klike sou non yon jwè pou wè detay li pa sezon.</small></div><div class="card r2"><select onchange="plSide=this.value;render()"><option value="players"${own?' selected':''}>Ekip mwen</option><option value="op"${own?'':' selected'}>Advèsè</option></select><select onchange="plSort=this.value;render()">${so('n','Plis match')}${so('g','Plis gòl')}${so('a','Plis pas')}${so('avg','Pi bon nòt')}${so('ovr','Pi gwo OVR')}</select></div><div class="card fbar"><input placeholder="🔎 Chèche jwè" value="${esc(plQ)}" onchange="plQ=this.value;render()"><select onchange="plPos=this.value;render()">${[['all','Tout pozisyon'],['0','Gadyen'],['1','Defans'],['2','Milye'],['3','Atak'],['inj','Blese 🩹']].map(([v,l])=>`<option value="${v}"${plPos===v?' selected':''}>${l}</option>`).join('')}</select></div>`+f+(P.length?`<div class="card"><h3>Statistik — ${plSeason==='all'?'Tout sezon yo':esc(plSeason)}</h3><div class="tw"><table><tr><th>Jwè</th><th>Pòs</th><th>Match</th><th>Min</th><th>Gòl</th><th>Pas</th><th>Nòt</th>${own?'<th>OVR</th><th></th>':'<th></th>'}</tr>${rows}</table></div><button class="btn s" onclick="csv()">Ekspòte CSV</button></div>`:'<div class="card emp">Pa gen jwè ki koresponn ak rechèch la.</div>')+profCard()+archiveCard()+ratioCard(P)+xiCard()}
+return `<div class="card"><h3>📊 Statistik jwè yo</h3><label>Chwazi peryòd la</label><select onchange="plSeason=this.value;render()"><option value="all"${plSeason==='all'?' selected':''}>Tout sezon yo (total)</option>${seasons.map(s=>`<option value="${esc(s)}"${plSeason===s?' selected':''}>${esc(s)} sèlman</option>`).join('')}</select><small style="color:var(--mu);display:block;margin-top:6px">${plSeason==='all'?'Tablo a montre total chak jwè sou tout sezon yo.':'Tablo a montre sèlman '+esc(plSeason)+'.'} Klike sou non yon jwè pou wè detay li pa sezon.</small></div><div class="card r2"><select onchange="plSide=this.value;render()"><option value="players"${own?' selected':''}>Ekip mwen</option><option value="op"${own?'':' selected'}>Advèsè</option></select><select onchange="plSort=this.value;render()">${so('n','Plis match')}${so('g','Plis gòl')}${so('a','Plis pas')}${so('avg','Pi bon nòt')}${so('ovr','Pi gwo OVR')}</select></div><div class="card fbar"><input placeholder="🔎 Chèche jwè" value="${esc(plQ)}" onchange="plQ=this.value;render()"><select onchange="plPos=this.value;render()">${[['all','Tout pozisyon'],['0','Gadyen'],['1','Defans'],['2','Milye'],['3','Atak'],['inj','Blese 🩹']].map(([v,l])=>`<option value="${v}"${plPos===v?' selected':''}>${l}</option>`).join('')}</select></div>`+f+(P.length?`<div class="card"><h3>Statistik — ${plSeason==='all'?'Tout sezon yo':esc(plSeason)}</h3><div class="tw"><table><tr><th>Jwè</th><th>Pòs</th><th>Match</th><th>Min</th><th>Gòl</th><th>Pas</th><th>Nòt</th>${own?'<th>OVR</th><th></th>':'<th></th>'}</tr>${rows}</table></div><button class="btn s" onclick="csv()">Ekspòte CSV</button></div>`:'<div class="card emp">Pa gen jwè ki koresponn ak rechèch la.</div>')+profCard()+awardsCard()+archiveCard()+ratioCard(P)+xiCard()}
 function saveSq(){const n=$('qn').value.trim();if(!n){alert('Mete non jwè a.');return}
 const o={name:n,pos:$('qp').value,num:$('qu').value,nat:$('qt').value.trim(),ovr:$('qo').value,inj:$('qi').checked,photo:sqPhoto,alt:$('qa').value.toUpperCase().split(/[\s,;\/]+/).filter(x=>POS.includes(x)&&x!==$('qp').value)};
 if(D.squad.find(x=>nk(x.name)===nk(n)&&x.id!==sqEdit)){alert('Jwè sa a deja nan efektif la.');return}
@@ -620,10 +708,10 @@ return rows.filter(r=>r.length)}
 const FP_LINES='<svg viewBox="0 0 68 95" preserveAspectRatio="none"><rect x="2" y="2" width="64" height="91"/><line x1="2" y1="47.5" x2="66" y2="47.5"/><circle cx="34" cy="47.5" r="8.5"/><circle class="d" cx="34" cy="47.5" r=".8"/><rect x="15" y="2" width="38" height="15"/><rect x="25" y="2" width="18" height="6"/><path d="M27 17a8 8 0 0 0 14 0"/><rect x="15" y="78" width="38" height="15"/><rect x="25" y="87" width="18" height="6"/><path d="M27 78a8 8 0 0 1 14 0"/></svg>';
 function pitch(L,cls,m){if(!L||!L.length)return'';const own=!cls,subs=own&&m&&m.subs||[],rows=pitchRows(L,own&&m?m.form:''),nr=rows.length,lastn=n=>{const w=String(n).trim().split(/\s+/);return w[w.length-1]};
 return `<div class="fp m ${cls}">${FP_LINES}${rows.map((r,ri)=>{const y=nr>1?14+ri*(74/(nr-1)):50;return r.map((p,ci)=>{const x=(ci+1)/(r.length+1)*100,out=subs.find(z=>nk(z.out)===nk(p.name)),star=own&&m&&m.motm&&nk(p.name)===nk(m.motm),bd=(star?'⭐':'')+(p.g?'⚽'+(p.g>1?p.g:''):'')+(p.a?'🅰️'+(p.a>1?p.a:''):'');
-return `<div class="fpl" style="left:${x}%;top:${y}%"><b>${own&&phOf(p.name)?`<img src="${esc(phOf(p.name))}" alt=""><em>${esc(p.pos)}</em>`:esc(p.pos)}</b><span>${esc(lastn(p.name))}</span>${bd||out?`<i class="bd">${bd}${out?`⬇️${gm(out)}'`:''}</i>`:''}</div>`}).join('')}).join('')}</div>`}
+return `<div class="fpl" style="left:${x}%;top:${y}%">${rtBadge(p.r)}<b>${own&&phOf(p.name)?`<img src="${esc(phOf(p.name))}" alt=""><em>${esc(p.pos)}</em>`:esc(p.pos)}</b><span>${esc(lastn(p.name))}</span>${bd||out?`<i class="bd">${bd}${out?`⬇️${gm(out)}'`:''}</i>`:''}</div>`}).join('')}).join('')}</div>`}
 function lineupBlock(m){const P=m.players||[],subs=m.subs||[],inn=k=>subs.find(s=>nk(s.inn)===k),
 st=P.filter(p=>!p.bn&&!inn(nk(p.name))),bc=P.filter(p=>p.bn||inn(nk(p.name))),op=(m.op||[]).filter(p=>!p.bn);
-const bench=bc.length?`<div class="bench"><h4>🪑 Ban sibstitisyon</h4>${bc.map(p=>{const s=inn(nk(p.name));return `<span class="bp">${pAv(p.name)}<i>${esc(p.pos)}</i>${esc(p.name)}${p.g?' ⚽'+p.g:''}${p.a?' 🅰️'+p.a:''}${s?` <i>⬆️${gm(s)}'</i>`:''}</span>`}).join('')}</div>`:'';
+const bench=bc.length?`<div class="bench"><h4>🪑 Ban sibstitisyon</h4>${bc.map(p=>{const s=inn(nk(p.name));return `<span class="bp">${pAv(p.name)}<i>${esc(p.pos)}</i>${esc(p.name)}${p.r?' '+rtBadge(p.r):''}${p.g?' ⚽'+p.g:''}${p.a?' 🅰️'+p.a:''}${s?` <i>⬆️${gm(s)}'</i>`:''}</span>`}).join('')}</div>`:'';
 const h=(n,f)=>`<div class="ph"><b>${esc(n)}</b>${f?`<span>${esc(f)}</span>`:''}</div>`;
 return h(D.team.name,m.form)+coachBar()+pitch(st,'',m)+bench+(op.length?h(m.opp,'')+pitch(op,'o',m):'')}
 function detail(m){if(openM!==m.id)return'';
@@ -658,7 +746,7 @@ const all=[...D.matches].sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id).ma
 const rows=plSeason==='all'?all:all.filter(r=>sn(r.m)===plSeason);
 const name=all.length?all[0].p.name:key,seasons=statsBySeason(name,sd),total=totalStats(seasons),sc=plSeason==='all'?total:(seasons.find(o=>o.season===plSeason)||{n:0,mn:0,g:0,a:0,motm:0,avg:0});
 const tr=sd==='players'?palmaresFor(name,seasons):[];
-return `<div class="card"><div class="m"><h3>${sd==='players'?pAv(name):''}${esc(name)}</h3><button class="btn s sm" style="margin:0" onclick="viewK=null;render()">×</button></div><p style="margin:6px 0"><b>${plSeason==='all'?'Tout sezon yo':esc(plSeason)}:</b> ${sc.n} match · ${sc.mn||0} min · ${sc.g} gòl · ${sc.a} pas${sc.avg?' · nòt '+sc.avg.toFixed(1):''} · ⭐ ${sc.motm||0}${sc.n?' · '+(sc.g/sc.n).toFixed(2)+' gòl/match':''}</p><h3 style="margin-top:10px">Statistik pa sezon</h3>${seasonStatsTable(seasons,total,plSeason)}${sd==='players'?`<p style="margin:8px 0 0"><b>🏆 Palmarès:</b> ${tr.length?tr.map(t=>esc(t.name)+(t.season?' ('+esc(t.season)+')':'')).join(' · '):'Pa gen twofe anrejistre pandan sezon li te jwe yo.'}</p>`:''}<h3 style="margin-top:10px">Match yo${plSeason==='all'?'':' — '+esc(plSeason)}</h3>${rows.length?`<table><tr><th>Dat</th><th>Advèsè</th><th>Rezilta</th><th>Gòl</th><th>Pas</th><th>Nòt</th></tr>${rows.map(({m,p})=>`<tr><td>${esc(m.date)}<br><small style="color:var(--mu)">${esc(sn(m))}</small></td><td>${esc(m.opp)}</td><td>${m.ga}-${m.gb}</td><td>${p.g}</td><td>${p.a}</td><td>${p.r||'-'}</td></tr>`).join('')}</table>`:'<div class="emp">Pa gen match pou peryòd sa a.</div>'}</div>`}
+return `<div class="card"><div class="m"><h3>${sd==='players'?pAv(name):''}${esc(name)}</h3><button class="btn s sm" style="margin:0" onclick="viewK=null;render()">×</button></div><p style="margin:6px 0"><b>${plSeason==='all'?'Tout sezon yo':esc(plSeason)}:</b> ${sc.n} match · ${sc.mn||0} min · ${sc.g} gòl · ${sc.a} pas${sc.avg?' · nòt '+sc.avg.toFixed(1):''} · ⭐ ${sc.motm||0}${sc.n?' · '+(sc.g/sc.n).toFixed(2)+' gòl/match':''}</p><h3 style="margin-top:10px">Statistik pa sezon</h3>${seasonStatsTable(seasons,total,plSeason)}${sd==='players'?`<h3 style="margin-top:10px">🏆 Palmarès</h3><div class="palm"><span>🏆 ${tr.length} twofe</span><span class="st">⭐ ${total.motm||0} fwa jwè match la</span></div><p style="margin:0">${tr.length?tr.map(t=>esc(t.name)+(t.season?' ('+esc(t.season)+')':'')).join(' · '):'Pa gen twofe anrejistre pandan sezon li te jwe yo.'}</p>`:''}<h3 style="margin-top:10px">Match yo${plSeason==='all'?'':' — '+esc(plSeason)}</h3>${rows.length?`<table><tr><th>Dat</th><th>Advèsè</th><th>Rezilta</th><th>Gòl</th><th>Pas</th><th>Nòt</th></tr>${rows.map(({m,p})=>`<tr><td>${esc(m.date)}<br><small style="color:var(--mu)">${esc(sn(m))}</small></td><td>${esc(m.opp)}</td><td>${m.ga}-${m.gb}</td><td>${p.g}</td><td>${p.a}</td><td>${p.r||'-'}</td></tr>`).join('')}</table>`:'<div class="emp">Pa gen match pou peryòd sa a.</div>'}</div>`}
 function clubStats(){const T=D.transfers||[],n=x=>+x.coins||0,fm=v=>v.toLocaleString()+' koin',B=T.filter(x=>x.type==='Achte'&&n(x)),V=T.filter(x=>x.type==='Vann'&&n(x));
 const mx=A=>A.slice().sort((a,b)=>n(b)-n(a))[0],sp=B.reduce((a,x)=>a+n(x),0),ea=V.reduce((a,x)=>a+n(x),0),pb=mx(B),pv=mx(V),tr=D.trophies||[];
 const sq=D.squad.filter(x=>+x.ovr).sort((a,b)=>b.ovr-a.ovr)[0];
@@ -738,7 +826,8 @@ function xiCard(){if(plSide!=='players')return'';if(!D.squad.length)return `<div
 const L=ensL(),S=id=>D.squad.find(x=>x.id===id),inX=L.xi.filter(Boolean).length;
 const lastn=n=>{const w=String(n).trim().split(/\s+/);return w[w.length-1]};let k=0;const nr=FM[L.f].length;
 const lines='<svg viewBox="0 0 68 95" preserveAspectRatio="none"><rect x="2" y="2" width="64" height="91"/><line x1="2" y1="47.5" x2="66" y2="47.5"/><circle cx="34" cy="47.5" r="8.5"/><circle class="d" cx="34" cy="47.5" r=".8"/><rect x="15" y="2" width="38" height="15"/><rect x="25" y="2" width="18" height="6"/><path d="M27 17a8 8 0 0 0 14 0"/><rect x="15" y="78" width="38" height="15"/><rect x="25" y="87" width="18" height="6"/><path d="M27 78a8 8 0 0 1 14 0"/></svg>';
-const pit=`<div class="fp">${lines}${FM[L.f].map((r,ri)=>{const y=14+ri*(74/(nr-1));return r.map((_,ci)=>{const i=k++,q=S(L.xi[i]),pos=L.pos[i],x=(ci+1)/(r.length+1)*100;return `<div class="fpl" style="left:${x}%;top:${y}%"><b class="${q?'':'e'}${q&&!okPos(q,pos)?' w':''}">${q&&q.photo?`<img src="${esc(q.photo)}" alt=""><em>${pos}</em>`:pos}</b><span>${q?esc(lastn(q.name)):''}</span>${q&&q.ovr?`<i>${esc(q.ovr)}</i>`:''}</div>`}).join('')}).join('')}</div>`;
+const avgOf={};players('players',plSeason).forEach(p=>avgOf[nk(p.name)]=p.avg);
+const pit=`<div class="fp">${lines}${FM[L.f].map((r,ri)=>{const y=14+ri*(74/(nr-1));return r.map((_,ci)=>{const i=k++,q=S(L.xi[i]),pos=L.pos[i],x=(ci+1)/(r.length+1)*100;return `<div class="fpl" style="left:${x}%;top:${y}%">${q?rtBadge(avgOf[nk(q.name)],1):''}<b class="${q?'':'e'}${q&&!okPos(q,pos)?' w':''}">${q&&q.photo?`<img src="${esc(q.photo)}" alt=""><em>${pos}</em>`:pos}</b><span>${q?esc(lastn(q.name)):''}</span>${q&&q.ovr?`<i>${esc(q.ovr)}</i>`:''}</div>`}).join('')}).join('')}</div>`;
 const opt=q=>`<option value="${q.id}">${esc(q.name)} · ${esc(q.pos)}${(q.alt&&q.alt.length)?'/'+esc(q.alt.join('/')):''}${q.ovr?' · '+esc(q.ovr):''}${q.inj?' 🩹':''}</option>`;
 const rows=L.xi.map((id,i)=>{const used=new Set([...L.xi.filter((x,j)=>x&&j!==i),...L.bench]),av=D.squad.filter(q=>!used.has(q.id)&&(!q.inj||q.id===id)),ex=av.filter(q=>okPos(q,L.pos[i])).sort((a,b)=>(+b.ovr||0)-(+a.ovr||0)),ot=av.filter(q=>!okPos(q,L.pos[i]));
 return `<div style="display:grid;grid-template-columns:76px 1fr;gap:4px;margin-bottom:4px"><select onchange="setSlotPos(${i},this.value)">${POS.map(x=>`<option${x===L.pos[i]?' selected':''}>${x}</option>`).join('')}</select><select onchange="setSlot(${i},this.value)"><option value="">— Chwazi jwè —</option>${ex.length?`<optgroup label="Plas egzak (${L.pos[i]})">${ex.map(opt).join('')}</optgroup>`:''}${ot.length?`<optgroup label="Lòt plas ⚠">${ot.map(opt).join('')}</optgroup>`:''}</select></div>`.replace(`<option value="${id}"`,`<option selected value="${id}"`)}).join('');
@@ -821,7 +910,7 @@ $('mform').innerHTML='<option value="">— Pa presize —</option>'+Object.keys(
 // ================= FIREBASE (sinkwonizasyon nyaj) =================
 // 1) Kreye yon pwojè sou https://console.firebase.google.com  2) Ajoute yon "Web app"  3) Kopye valè yo isit la:
 // Vèsyon: 1.7.01, 1.7.02 ... 1.7.99, apre sa 1.8.00
-const APP_VERSION='1.7.10';
+const APP_VERSION='1.7.11';
 const FB_CONFIG={apiKey:"AIzaSyAg2h7SVDOfQw2auz-0EWN_ez4Qfl8RTiw",authDomain:"wilgens-fc-dad7b.firebaseapp.com",databaseURL:"https://wilgens-fc-dad7b-default-rtdb.firebaseio.com",projectId:"wilgens-fc-dad7b",storageBucket:"wilgens-fc-dad7b.firebasestorage.app",messagingSenderId:"879733723034",appId:"1:879733723034:web:a429a237460c0df8be3423"};
 const FBV='10.14.1',FB_OK=()=>/^https?:$/.test(location.protocol)&&!!FB_CONFIG.apiKey&&!/VOTRE|YOUR|XXX/i.test(FB_CONFIG.apiKey);
 let FB=null,cloud={user:null,msg:'',em:'',last:0,load:false},pushT=null,unsub=null,applying=false;
